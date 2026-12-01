@@ -21,12 +21,12 @@ const w = dom.window, d = w.document;
 let falhas = 0; const prova = (n, ok, det = "") => { console.log(`  ${ok ? "✅" : "❌"} ${n}${!ok && det ? " — " + det : ""}`); if (!ok) falhas++; };
 
 const B = w.REV_DELBA;
-prova("os dados carregam com os 7 blocos", Array.isArray(B) && B.length === 7, String(B && B.length));
+prova("os dados carregam com os 9 blocos", Array.isArray(B) && B.length === 9, String(B && B.length));
 const b1 = B[0];
 const tamanhos = B.map(b => b.itens.length);
-prova("os blocos têm 50, 50, 50, 50, 100, 50 e 110 assertivas", JSON.stringify(tamanhos) === JSON.stringify([50, 50, 50, 50, 100, 50, 110]), tamanhos.join(","));
+prova("os blocos têm 50, 50, 50, 50, 100, 50, 110, 54 e 44 assertivas", JSON.stringify(tamanhos) === JSON.stringify([50, 50, 50, 50, 100, 50, 110, 54, 44]), tamanhos.join(","));
 const total = B.reduce((n, b) => n + b.itens.length, 0);
-prova("o total é de 460 assertivas", total === 460, String(total));
+prova("o total é de 558 assertivas", total === 558, String(total));
 
 // integridade de cada item (os dois blocos)
 const todos = B.flatMap(b => b.itens);
@@ -66,6 +66,12 @@ prova("o progresso é salvo no navegador (localStorage)", salvo.resp && Object.k
 // voltar à home mostra o progresso do bloco
 d.querySelector("[data-home]").click();
 prova("a home mostra o progresso do bloco", /\d+\/50 feitas/.test(d.body.textContent));
+
+// 01/12/2026 — o bloco 9 traz o cartão do método (Chaves 1-3), aberto antes da 1ª resposta
+const i9 = B.findIndex(b => Array.isArray(b.metodo) && b.metodo.length);
+if (i9 >= 0) { d.querySelector(`[data-bloco="${i9}"]`).click(); }
+const met = d.querySelector("details.metodo");
+prova("o bloco com método mostra o cartão do método aberto, com as 3 chaves", i9 === 8 && !!met && met.open && /CHAVE 1/.test(met.textContent) && /CHAVE 2/.test(met.textContent) && /CHAVE 3/.test(met.textContent), String(i9));
 
 if (AUTO) { console.log(falhas ? "AUTOTESTE OK: o defeito plantado foi acusado" : "AUTOTESTE FALHOU: o defeito passou"); process.exit(falhas ? 0 : 1); }
 console.log(falhas ? `❌ ${falhas} falha(s)` : "✅ revisão Delegado-BA verde"); process.exit(falhas ? 1 : 0);

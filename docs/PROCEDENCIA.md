@@ -483,3 +483,14 @@ prompt do servidor já manda não aplicar norma posterior.
 - **Natureza:** todos são **atos normativos e documentos oficiais públicos** (Lei 9.610/98, art. 8º, I e IV — leis,
   editais e atos oficiais não são protegidos por direito autoral). As cartas são autorais (lacuna sobre a
   palavra-chave). Os PDFs não entram no repositório.
+
+## 01/12/2026 — Revisão Dirigida, Blocos 8 e 9 (temas de materiais anexados pelo titular)
+
+- **O quê:** três PDFs anexados no chat pelo titular: (a) lista de jurisprudência selecionada para discursivas de
+  Delegado (curso preparatório); (b) e-book de atualização com questões discursivas FGV — Delegado PCPI 2026;
+  (c) coletânea de peças práticas para Delegado (curso preparatório). Os PDFs trazem marca de licença de pessoas
+  físicas e **não estão no repositório**.
+- **Uso:** serviram só como **índice de temas** (quais julgados, quais peças e quais gatilhos de enunciado). Nenhum
+  texto foi copiado: as 98 assertivas e o "Método das 3 Chaves" são **autorais**. A lei foi conferida no texto
+  oficial (assets/lei_seca_oficial.json), as regras da peça no edital PC-BA (itens 7.2.9 e 7.2.11) e as teses de
+  julgados por revisor em fontes oficiais do STF e do STJ (decisões judiciais são públicas — Lei 9.610/98, art. 8º, IV).

@@ -2,9 +2,17 @@
 
 > Estado, tarefas e o que ficou rodando. Atualizado a cada ~15 min de trabalho e no fechamento.
 
-**Última atualização:** 01/12/2026, 15h57.
+**Última atualização:** 01/12/2026, 17h18.
 
 ## Estado
+
+- 🆕 **01/12/2026, 17h18 — Revisão Dirigida: Bloco 8 "Jurisprudência selecionada e discursivas FGV 2026" (54 itens) e
+  Bloco 9 "Método das 3 Chaves: a peça da prova" (44 itens + cartão do método)** — pedidos do titular, prova da PC-BA no
+  domingo, 06/12/2026. O Bloco 9 ensina: Chave 1 (4 perguntas + gatilhos do enunciado → medida → artigo), Chave 2
+  (esqueleto "É PRA FAZER DIREITO E PEDIR" + checklist C-T-I-N-C do APF + regras do edital: 90 linhas, 60 pontos, assinar
+  só "Delegado de Polícia Civil") e Chave 3 (atualidades: CPP 310 §§ 5º e 6º, 310-A, 313 V, Lei 15.358 art. 2º §§ 7º e 9º).
+  Leis conferidas na base oficial (conferidor 98 OK); teses de julgados revistas em fontes do STF/STJ (1 erro e 2
+  imprecisões corrigidos, nenhum gabarito alterado). A página ganhou o cartão "metodo" por bloco. Total: 9 blocos / 558.
 
 - 🆕 **01/12/2026, 15h57 — Revisão Dirigida ganhou o Bloco 7 "Atualidades 2025–2026" (110 assertivas, 55 C / 55 E)**
   (pedido do titular: toda legislação de 2025 e 2026 cobrável no edital, com **foco em causas de aumento e

@@ -57,6 +57,11 @@ p{text-align:justify}
 .passo{margin-left:auto;color:var(--suave);font-size:.9em;white-space:nowrap}
 .passo b{color:var(--azul);font-size:1.15em}
 .tags{margin:10px 0 4px;display:flex;flex-wrap:wrap;gap:6px}
+/* 01/12/2026 — cartão do método (bloco com "metodo"): texto justificado, chaves em negrito */
+details.metodo{margin:12px 0;border:1px solid #e1e9f4;border-left:4px solid var(--azul2);border-radius:12px;background:#f6f9fd;padding:10px 14px}
+details.metodo summary{cursor:pointer;font-weight:700;color:var(--azul2)}
+details.metodo h3{margin:12px 0 4px;font-size:1em}
+details.metodo li{margin:3px 0;text-align:justify}
 .tag{display:inline-block;background:#eef2f8;border:1px solid #dbe3ee;border-radius:999px;padding:3px 10px;font-size:.78em;color:#42546e;font-weight:600}
 .tag.ba{background:#eaf3ff;border-color:#bcd9ff;color:#13406b}
 .tag.novo{background:var(--ambar-bg);border-color:var(--ambar-bd);color:var(--ambar)}
@@ -170,12 +175,19 @@ function telaItem(){
  $('tela').innerHTML=`<div class="card">
    <div class="topo"><button class="bt" data-home="1">← Blocos</button>
      <span class="passo"><b>${pos+1}</b> / ${ordem.length} · ${ac} certas de ${feitos}</span></div>
+   ${metodoHTML(feitos===0)}
    <div class="tags"><span class="tag">${esc(it.disc)}</span>${it.tema?`<span class="tag">${esc(it.tema)}</span>`:''}${it.ba?'<span class="tag ba">🏛️ Bahia</span>':''}${it.novo?'<span class="tag novo">🆕 atualização</span>':''}</div>
    <p class="assert">${esc(it.a)}</p>
    <p class="dica">Decida pela <b>letra da lei</b> e confira no espelho.</p>
    <div class="ce"><button class="bt c" data-ce="C">✔️ Certo</button><button class="bt e" data-ce="E">✖️ Errado</button></div>
    <div id="pos"></div></div>`;
  if(prev)mostrar(prev.marcou);
+}
+/* 01/12/2026 — blocos com "metodo" (lista de {t, l[]}) mostram o cartão do método no topo; aberto até a 1ª resposta */
+function metodoHTML(aberto){
+ if(!Array.isArray(bloco.metodo)||!bloco.metodo.length)return '';
+ return `<details class="metodo"${aberto?' open':''}><summary>📘 Método do bloco — toque para ${aberto?'recolher':'abrir'}</summary>`+
+   bloco.metodo.map(s=>`<h3>${esc(s.t)}</h3><ul>${(s.l||[]).map(x=>`<li>${realcar(esc(x))}</li>`).join('')}</ul>`).join('')+'</details>';
 }
 function comentarioHTML(it){
  let c=it.c||'', justif=c, apro='';
