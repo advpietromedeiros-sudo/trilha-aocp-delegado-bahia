@@ -2,9 +2,15 @@
 
 > Estado, tarefas e o que ficou rodando. Atualizado a cada ~15 min de trabalho e no fechamento.
 
-**Última atualização:** 01/12/2026, 17h18.
+**Última atualização:** 01/12/2026, 17h45.
 
 ## Estado
+
+- 🆕 **01/12/2026, 17h45 — Bloco 9 ampliado para 58 itens** (pedido do titular: "esse anexo pode ajudar?"). O guia de
+  peças anexado acrescentou técnicas, todas conferidas na base oficial: pergunta 0 "qual é o problema" (pessoal,
+  probatória ou real), "minipreâmbulo" no pedido, critérios do art. 312, § 3º (Lei 15.272/2025), cautelares diversas
+  ligadas ao risco, temporária cumulada, CNH (CTB 294), busca a partir das 5h (abuso de autoridade), acesso aos dados dos
+  aparelhos, telemática x dados, ERB, dados cadastrais, prova emprestada, uso provisório de veículo, CPP 14-A. Total 572.
 
 - 🆕 **01/12/2026, 17h18 — Revisão Dirigida: Bloco 8 "Jurisprudência selecionada e discursivas FGV 2026" (54 itens) e
   Bloco 9 "Método das 3 Chaves: a peça da prova" (44 itens + cartão do método)** — pedidos do titular, prova da PC-BA no

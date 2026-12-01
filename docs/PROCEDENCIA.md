@@ -494,3 +494,8 @@ prompt do servidor já manda não aplicar norma posterior.
   texto foi copiado: as 98 assertivas e o "Método das 3 Chaves" são **autorais**. A lei foi conferida no texto
   oficial (assets/lei_seca_oficial.json), as regras da peça no edital PC-BA (itens 7.2.9 e 7.2.11) e as teses de
   julgados por revisor em fontes oficiais do STF e do STJ (decisões judiciais são públicas — Lei 9.610/98, art. 8º, IV).
+- **Acréscimo 01/12/2026, 17h45:** um quarto PDF anexado pelo titular, guia de peças profissionais para Delegado
+  (curso preparatório, com marca de licença de pessoa física), foi usado **só como índice de técnicas e temas**: família
+  da medida pelo problema, "minipreâmbulo" no pedido, art. 312, § 3º, suspensão da CNH, busca noturna, dados telemáticos,
+  ERB, prova emprestada, uso provisório de veículo, art. 14-A. As 14 assertivas novas do Bloco 9 são **autorais** e
+  conferidas na base oficial; o PDF e seus dados pessoais **não entram no repositório**.
