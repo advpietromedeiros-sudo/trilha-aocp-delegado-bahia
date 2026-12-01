@@ -874,6 +874,10 @@ ir('edital');
       css: 'text-decoration:underline !important;text-decoration-thickness:2px !important;text-underline-offset:2px' },
     /* 16/11/2026 (titular: "nos botoes G coloque um la que seja ao mesmo tempo negrito e sublinhado num botão só") */
     { id: 'negsub', nome: 'Negrito + Sublinhado', icone: '<b style="font-weight:900;text-decoration:underline;text-underline-offset:2px">B̲U̲</b>',
+      css: 'font-weight:800 !important;text-decoration:underline !important;text-decoration-thickness:2px !important;text-underline-offset:2px' },
+    /* 01/12/2026 (titular: "NO GRIFES INSIRA UM NEGRITO E SUBLINHADO SÓ QUE VERMELHO") — a cor vermelha vem da regra
+       mark.grf.grf-letra.grf-negsubv, mais específica que o color:inherit de .grf-letra */
+    { id: 'negsubv', nome: 'Negrito + Sublinhado vermelho', icone: '<b style="font-weight:900;color:#c62828;text-decoration:underline;text-underline-offset:2px">B̲U̲</b>',
       css: 'font-weight:800 !important;text-decoration:underline !important;text-decoration-thickness:2px !important;text-underline-offset:2px' }
   ];
   var MARCAS = CORES.map(function (c) { return c.id; }).concat(ESTILOS.map(function (s) { return s.id; }));
@@ -1039,6 +1043,7 @@ ir('edital');
       /* negrito e sublinhado não pintam o fundo e mantêm a cor do texto (vale no tema escuro) */
       'mark.grf.grf-letra{background:transparent !important;color:inherit !important;padding:0}' +
       ESTILOS.map(function (s) { return 'mark.grf-' + s.id + '{' + s.css + '}'; }).join('') +
+      'mark.grf.grf-letra.grf-negsubv{color:#c62828 !important;text-decoration-color:#c62828 !important}' +
       '#grf-paleta .grf-letra-bt{font-family:Georgia,"Times New Roman",serif;font-size:17px}' +
       'body.grf-borracha mark.grf{cursor:pointer;outline:2px dashed #b71c1c;outline-offset:1px}' +
       /* 10/11/2026, 21h44 (titular): barra VERTICAL fina presa na borda direita, centrada na altura — a caixa no

@@ -2,9 +2,20 @@
 
 > Estado, tarefas e o que ficou rodando. Atualizado a cada ~15 min de trabalho e no fechamento.
 
-**Última atualização:** 20/11/2026, 19h41.
+**Última atualização:** 01/12/2026, 15h57.
 
 ## Estado
+
+- 🆕 **01/12/2026, 15h57 — Revisão Dirigida ganhou o Bloco 7 "Atualidades 2025–2026" (110 assertivas, 55 C / 55 E)**
+  (pedido do titular: toda legislação de 2025 e 2026 cobrável no edital, com **foco em causas de aumento e
+  qualificadoras**, e o Pacote Antifacção, Lei 15.358/2026, inteiro). Base oficial atualizada em 01/12/2026; o extrator
+  achou **62 leis / 211 artigos alterados**, dos quais **194 são cobrados pelo edital e 17 ficam fora** — o mapa por lei e
+  disciplina está em **`docs/ATUALIDADES_2025_2026.md`**. Cada citação conferida por programa no texto oficial
+  (conferidor 110 OK) e cada afirmação dos comentários auditada por dois revisores contra a base (0 erro; "elevou" sem
+  prova da redação anterior virou "fixou"/"deu nova redação"). Teste da revisão: 7 blocos / 460 assertivas.
+- 🆕 **01/12/2026, 15h57 — Paleta de grifos (tecla G): novo botão "Negrito + Sublinhado vermelho"** (titular: "NO GRIFES
+  INSIRA UM NEGRITO E SUBLINHADO SÓ QUE VERMELHO"). Fonte `assets/grifa.js`, embutida em todas as telas; prova nova em
+  `docs/testar_grifa.cjs` (cor calculada rgb(198, 40, 40)).
 
 - 🆕 **20/11/2026, 19h41 — Discursivas em Stories ampliado para 9 blocos / 39 questões** (pedido do titular "amplie os
   blocos"). Acrescentados: **Administrativo** (poder de polícia, ato adm., improbidade, resp. civil do Estado,

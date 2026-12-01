@@ -109,6 +109,11 @@ async function suite(js) {
   pal.querySelector('[data-ferramenta="sublinhado"]').click();
   const t3 = d.getElementById("p2").firstChild; selecionar(w, t3, 0, 5); await espera(20);
   ok("sublinhado marca o trecho escolhido e fica salvo", !!d.querySelector("#p2 mark.grf-sublinhado") && /text-decoration:underline/.test(d.getElementById("grf-estilo").textContent) && w.Grifa.lista().some(g => g.cor === "sublinhado"));
+  // 7c) 01/12/2026: negrito + sublinhado VERMELHO (titular: "NO GRIFES INSIRA UM NEGRITO E SUBLINHADO SÓ QUE VERMELHO")
+  pal.querySelector('[data-ferramenta="negsubv"]').click();
+  const t4 = d.getElementById("p2").lastChild; selecionar(w, t4, t4.nodeValue.length - 6, t4.nodeValue.length - 1); await espera(20);
+  const vm = d.querySelector("#p2 mark.grf-negsubv"), est = d.getElementById("grf-estilo").textContent;
+  ok("negrito + sublinhado vermelho marca o trecho, em negrito, sublinhado e na cor vermelha", !!vm && vm.classList.contains("grf-letra") && /mark\.grf-negsubv\{font-weight:800[^}]*text-decoration:underline/.test(est) && /mark\.grf\.grf-letra\.grf-negsubv\{color:#c62828 !important/.test(est) && w.getComputedStyle(vm).color === "rgb(198, 40, 40)");
   m.innerHTML = html; await espera(400);
   ok("negrito e sublinhado voltam depois do redesenho", !!d.querySelector("#p1 mark.grf-negrito") && !!d.querySelector("#p2 mark.grf-sublinhado"));
   w.Grifa.limparTela();
