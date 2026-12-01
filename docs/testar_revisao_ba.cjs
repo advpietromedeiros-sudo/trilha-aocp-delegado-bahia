@@ -71,6 +71,10 @@ prova("a home mostra o progresso do bloco", /\d+\/50 feitas/.test(d.body.textCon
 const i9 = B.findIndex(b => Array.isArray(b.metodo) && b.metodo.length);
 if (i9 >= 0) { d.querySelector(`[data-bloco="${i9}"]`).click(); }
 const met = d.querySelector("details.metodo");
+const esq = d.querySelectorAll("details.esqueletos details.esq"), bl9 = B[8] || {};
+prova("o bloco 9 traz os esqueletos verticais por peça (>= 15), cada um com PEDIDOS e FECHO e artigos",
+  esq.length >= 15 && esq.length === (bl9.esqueletos || []).length && (bl9.esqueletos || []).every(e => e.partes.some(p => /PEDIDOS|RESOLVE|PROVIDÊNCIAS|ENCERRAMENTO/.test(p[0])) && e.partes.some(p => /FECHO/.test(p[0])) && e.partes.some(p => /art\./i.test(p[1]))) && !!d.querySelector("ol.vert li .rot"),
+  String(esq.length));
 prova("o bloco com método mostra o cartão do método aberto, com as 3 chaves", i9 === 8 && !!met && met.open && /CHAVE 1/.test(met.textContent) && /CHAVE 2/.test(met.textContent) && /CHAVE 3/.test(met.textContent), String(i9));
 
 if (AUTO) { console.log(falhas ? "AUTOTESTE OK: o defeito plantado foi acusado" : "AUTOTESTE FALHOU: o defeito passou"); process.exit(falhas ? 0 : 1); }

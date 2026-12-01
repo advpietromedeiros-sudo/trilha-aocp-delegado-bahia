@@ -2,9 +2,15 @@
 
 > Estado, tarefas e o que ficou rodando. Atualizado a cada ~15 min de trabalho e no fechamento.
 
-**Última atualização:** 01/12/2026, 17h45.
+**Última atualização:** 01/12/2026, 17h55.
 
 ## Estado
+
+- 🆕 **01/12/2026, 17h55 — Bloco 9: "🦴 Esqueletos por peça" (19 peças, 153 partes)** — pedido do titular: ver o esqueleto
+  de cada peça na vertical, com os artigos. Preventiva, conversão do flagrante, temporária, busca, interceptação, quebra
+  de dados/ERB, captação ambiental, sequestro, sigilo bancário/fiscal, infiltração, ação controlada, cautelares diversas,
+  CNH, insanidade, proteção, portaria, APF, relatório e homologação de colaboração. Linha do tempo vertical na página;
+  artigos conferidos na base oficial (CTN 198 e Marco Civil marcados como fora da base). Teste prova os 19.
 
 - 🆕 **01/12/2026, 17h45 — Bloco 9 ampliado para 58 itens** (pedido do titular: "esse anexo pode ajudar?"). O guia de
   peças anexado acrescentou técnicas, todas conferidas na base oficial: pergunta 0 "qual é o problema" (pessoal,
