@@ -99,5 +99,31 @@ const voltou = w.importarTexto(bk), depois = JSON.parse(w.localStorage.getItem("
 prova("o backup volta inteiro: respostas, filas e grifos", voltou && Object.keys(depois.resp || {}).length === qtd && qtd >= 3 && !!(depois.filas || {}).b10 && w.localStorage.getItem("grifos:v1:/teste") === "[1]", `${qtd} → ${Object.keys(depois.resp || {}).length}`);
 prova("importar um código inválido é recusado sem apagar nada", w.importarTexto("{\"app\":\"outro\"}") === false && !!w.localStorage.getItem("revdelba:v1"));
 
+// 02/12/2026 — JOGO DAS PEÇAS (botão em "Esqueletos por peça")
+{ const hb = d.querySelector("[data-home]"); if (hb) hb.click(); } d.querySelector('[data-bloco="8"]').click();
+prova("o bloco 9 tem o botão do Jogo das Peças dentro dos esqueletos", !!d.querySelector('details.esqueletos [data-jogo="abrir"]'));
+d.querySelector('[data-jogo="abrir"]').click();
+prova("o jogo abre com os 6 modos e a escolha da peça", d.querySelectorAll("[data-jtipo]").length === 6 && d.querySelectorAll("#j-peca option").length === B[8].esqueletos.length + 1);
+// modo "Monte a peça", só a 1ª peça: tocar na ordem certa completa e dá acerto
+d.querySelector('[data-jtipo="ordem"]').click(); d.getElementById("j-peca").value = "0"; d.querySelector('[data-jogo="iniciar"]').click();
+const nPartes = B[8].esqueletos[0].partes.length;
+const errada = d.querySelector(`[data-jord="${nPartes - 1}"]`); errada.click();
+for (let k = 0; k < nPartes; k++) d.querySelector(`[data-jord="${k}"]`).click();
+prova("Monte a peça: tocar fora de ordem conta erro, e na ordem certa monta a peça de cima para baixo", d.querySelectorAll("#j-ordem li").length === nPartes && !!d.querySelector("#j-fb .fb.no") && w.eval("J.fila.length") === 2);
+// rodada mista: responder certo e errado; o errado volta 3 desafios depois
+d.querySelector('[data-jogo="menu"]').click(); d.querySelector('[data-jtipo="peca"]').click(); d.getElementById("j-peca").value = "-1"; d.querySelector('[data-jogo="iniciar"]').click();
+const certa = w.eval("J.fila[J.pos].ops.indexOf(J.fila[J.pos].certa)");
+d.querySelector(`[data-jop="${certa}"]`).click();
+prova("Qual é a peça?: a resposta certa marca acerto, soma pontos e mostra o esqueleto vertical", !!d.querySelector("#j-fb .fb.ok") && w.eval("J.pts") >= 10 && !!d.querySelector("#j-fb ol.vert li .rot"));
+d.querySelector('[data-jogo="prox"]').click();
+const certa2 = w.eval("J.fila[J.pos].ops.indexOf(J.fila[J.pos].certa)"), antes = w.eval("J.fila.length");
+d.querySelector(`[data-jop="${(certa2 + 1) % 4}"]`).click();
+prova("errar reinsere o desafio 3 posições adiante", !!d.querySelector("#j-fb .fb.no") && w.eval("J.fila.length") === antes + 1 && w.eval("J.fila[J.pos+4]===J.fila[J.pos]"));
+// os desafios de fundamentação, parte e artigo existem e têm 4 opções com a certa entre elas
+const tipos = ["fund", "parte", "art"].map(t => { w.eval(`J.tipo='${t}';J.peca=-1;J.fila=jGerar();J.pos=0`); w.eval("jogoTela()"); return d.querySelectorAll("[data-jop]").length === 4 && w.eval("J.fila[0].ops.includes(J.fila[0].certa)"); });
+prova("Fundamentação, O que vai nesta parte? e Complete o artigo geram 4 opções com a correta", tipos.every(Boolean), tipos.join());
+w.eval("J.pos=J.fila.length"); w.eval("jogoTela()");
+prova("o fim da rodada grava o recorde (entra no backup)", /Fim da rodada/.test(d.body.textContent) && !!JSON.parse(w.localStorage.getItem("revdelba:jogo") || "{}").partidas);
+
 if (AUTO) { console.log(falhas ? "AUTOTESTE OK: o defeito plantado foi acusado" : "AUTOTESTE FALHOU: o defeito passou"); process.exit(falhas ? 0 : 1); }
 console.log(falhas ? `❌ ${falhas} falha(s)` : "✅ revisão Delegado-BA verde"); process.exit(falhas ? 1 : 0);

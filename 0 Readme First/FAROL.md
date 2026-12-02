@@ -2,9 +2,15 @@
 
 > Estado, tarefas e o que ficou rodando. Atualizado a cada ~15 min de trabalho e no fechamento.
 
-**Última atualização:** 02/12/2026, 08h33.
+**Última atualização:** 02/12/2026, 08h58.
 
 ## Estado
+
+- 🆕 **02/12/2026, 08h58 — Bloco 9: 🎮 Jogo das Peças** (pedido do titular: um jogo para decorar a estrutura, o texto e
+  a fundamentação das peças). Botão dentro de "🦴 Esqueletos por peça". 5 desafios sobre os 19 esqueletos: Monte a peça
+  (ordem vertical), Qual é a peça? (gatilho), Fundamentação (artigos do preâmbulo), O que vai nesta parte? e Complete o
+  artigo (lacuna); rodada mista ou por tipo e por peça; pontos, sequência, recorde (revdelba:jogo, entra no backup);
+  errou → o desafio volta 3 depois. Teste: 7 provas novas (30 no total).
 
 - 🆕 **02/12/2026, 08h33 — Bloco 9: revisão do CAPÍTULO DA PRISÃO PREVENTIVA (+40 itens, b9 com 98)** — pedido do
   titular, para a peça. Cobre CPP arts. 282, 310, 310-A, 311 a 316, 318 a 318-B, LMP art. 20 e Lei 15.358, art. 2º,

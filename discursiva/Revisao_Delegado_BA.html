@@ -69,6 +69,17 @@ details.esq .quando{margin:6px 0 8px;font-size:.92em;color:#4a5a70;text-align:ju
 ol.vert{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid var(--azul2)}
 ol.vert li{position:relative;margin:0 0 10px;padding-left:10px;text-align:justify}
 ol.vert li::before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--azul2)}
+.jogo-chamada{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px;padding:12px;border:2px solid var(--azul2);border-radius:12px;background:#fff}
+.jogo-chamada small{color:#4a5a70;text-align:justify}
+.jogo-modos{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.jogo-sel select{font:inherit;padding:8px;border-radius:10px;border:1px solid #c6d0df;max-width:100%}
+.jogo .jq{text-align:justify;margin:10px 0}
+.jogo .jtexto{text-align:justify;background:#f6f9fd;border:1px solid #e1e9f4;border-radius:10px;padding:10px 12px}
+.jogo .lacuna{display:inline-block;min-width:60px;border-bottom:3px solid #b71c1c;color:#b71c1c;font-weight:800}
+.jogo-ops{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.jogo-ops.lista{flex-direction:column}
+.jogo-ops.lista .bt{justify-content:flex-start;text-align:left;white-space:normal}
+.jogo .rot{font-weight:800;color:var(--azul2)}
 .repetir{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px;padding:10px 12px;border:1px dashed #c6d0df;border-radius:12px;background:#f8fafc}
 .repetir.errou{border-color:#b71c1c;background:#fff5f5}
 .repetir .bt{min-width:44px;padding:8px 12px}
@@ -248,8 +259,109 @@ function metodoHTML(aberto){
  return `<details class="metodo"${aberto?' open':''}><summary>📘 Método do bloco — toque para ${aberto?'recolher':'abrir'}</summary>`+
    bloco.metodo.map(s=>`<h3>${esc(s.t)}</h3><ul>${(s.l||[]).map(x=>`<li>${realcar(esc(x))}</li>`).join('')}</ul>`).join('')+'</details>'+
    (esqs.length?`<details class="metodo esqueletos"><summary>🦴 Esqueletos por peça (${esqs.length}) — de cima para baixo, com os artigos</summary>`+
+     `<div class="jogo-chamada"><button class="bt pri" data-jogo="abrir">🎮 Jogo das Peças — decorar estrutura, texto e artigos</button>`+
+     `<small>Monte a peça na ordem, ache a peça pelo gatilho, escolha a fundamentação, o texto de cada parte e o artigo que falta. Errou? O desafio volta 3 rodadas depois.</small></div>`+
      esqs.map((e,i)=>`<details class="esq"><summary>${i+1}. ${esc(e.peca)}</summary><p class="quando"><b>Quando usar:</b> ${realcar(esc(e.quando))}</p>`+
        `<ol class="vert">${e.partes.map(p=>`<li><span class="rot">${esc(p[0])}</span>${realcar(esc(p[1]))}</li>`).join('')}</ol></details>`).join('')+'</details>':'');
+}
+/* ===== 02/12/2026 — JOGO DAS PEÇAS (pedido do titular: "crie um jogo com o intuito de eu decorar toda a estrutura das
+   peças e seus artigos... toda sua fundamentação jurídica e a estrutura e texto que deve conter nas peças").
+   Usa só bloco.esqueletos (os 19 esqueletos verticais). 5 desafios: ordem (monte a peça), peca (gatilho → peça),
+   fund (artigos do preâmbulo), parte (texto de cada parte) e art (lacuna de artigo). Errou → volta 3 desafios depois.
+   Recorde salvo em revdelba:jogo (entra no backup). ===== */
+const J={fila:[],pos:0,pts:0,seq:0,melhorSeq:0,acertos:0,erros:0,tipo:'mix',peca:-1,resp:false,ordemFeita:[],ordemErros:0};
+const JOGO_CHAVE='revdelba:jogo';
+const JNOME={mix:'🎲 Rodada mista',ordem:'🧱 Monte a peça',peca:'🎯 Qual é a peça?',fund:'⚖️ Fundamentação',parte:'📝 O que vai nesta parte?',art:'🔎 Complete o artigo'};
+const RE_ART=/\barts?\.\s?\d+(?:-[A-Z])?º?(?:,\s?§§?\s?\d+º?(?:-[A-Z])?)?(?:,\s?[IVX]+\b)?/g;
+function jEsq(){return (bloco&&Array.isArray(bloco.esqueletos))?bloco.esqueletos:[]}
+function jMist(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function jTokens(t){return [...new Set((String(t).match(RE_ART)||[]).map(s=>s.trim()))]}
+function jPre(e){const p=e.partes.find(p=>/PREÂMBULO/.test(p[0]));if(!p)return null;const m=p[1].match(/Lei 12\.830\/2013 e (.*?), vem REPRESENTAR/);return m?m[1]:null}
+function jUnico(E,t){let n=0;for(const e of E)for(const p of e.partes)if(p[1]===t)n++;return n===1}
+function jGerar(){
+ const E=jEsq(),D=[],idx=J.peca>=0?[J.peca]:E.map((_,i)=>i),T=J.tipo;
+ for(const i of idx){const e=E[i];
+  if(T==='mix'||T==='ordem')D.push({t:'ordem',i});
+  if((T==='mix'||T==='peca')&&e.quando)D.push({t:'peca',i});
+  if((T==='mix'||T==='fund')&&jPre(e))D.push({t:'fund',i});
+  e.partes.forEach((p,k)=>{
+   if((T==='mix'||T==='parte')&&jUnico(E,p[1]))D.push({t:'parte',i,k});
+   if((T==='mix'||T==='art')&&jTokens(p[1]).length)D.push({t:'art',i,k,a:jMist(jTokens(p[1]))[0]});
+  });
+ }
+ const lim=J.peca>=0?D.length:(T==='mix'?15:12);
+ return jMist(D).slice(0,lim);
+}
+function jOpcoes(certa,pool){const outras=jMist([...new Set(pool.filter(x=>x&&x!==certa))]).slice(0,3);return jMist([certa,...outras])}
+function jogoMenu(){
+ const E=jEsq(); let rec={};try{rec=JSON.parse(localStorage.getItem(JOGO_CHAVE)||'{}')}catch(e){}
+ $('tela').innerHTML=`<div class="card jogo">
+  <div class="topo"><button class="bt" data-jogo="voltar">← Voltar ao bloco</button><span class="passo">🏆 Recorde: <b>${rec.pts||0}</b> pts · maior sequência <b>${rec.seq||0}</b></span></div>
+  <h2>🎮 Jogo das Peças</h2>
+  <p class="dica">Decore a <b>estrutura</b>, o <b>texto</b> e os <b>artigos</b> de cada peça. Errou? O desafio <b>volta 3 rodadas depois</b>, até você acertar.</p>
+  <div class="jogo-modos">${Object.keys(JNOME).map(k=>`<button class="bt${J.tipo===k?' pri':''}" data-jtipo="${k}">${JNOME[k]}</button>`).join('')}</div>
+  <label class="jogo-sel">Peça: <select id="j-peca"><option value="-1">Todas as ${E.length} peças</option>${E.map((e,i)=>`<option value="${i}"${J.peca===i?' selected':''}>${i+1}. ${esc(e.peca)}</option>`).join('')}</select></label>
+  <div class="bt-lin"><button class="bt pri" data-jogo="iniciar">▶️ Começar</button></div></div>`;
+}
+function jogoIniciar(){const s=$('j-peca');if(s)J.peca=+s.value;
+ Object.assign(J,{fila:jGerar(),pos:0,pts:0,seq:0,melhorSeq:0,acertos:0,erros:0});
+ if(!J.fila.length){$('tela').querySelector('.dica').textContent='Não há desafios deste tipo para esta peça. Escolha outro.';return}
+ jogoTela();}
+function jogoTela(){
+ const E=jEsq(),d=J.fila[J.pos];J.resp=false;
+ if(!d)return jogoFim();
+ const e=E[d.i];let corpo='',ops=[];
+ if(d.t==='ordem'){J.ordemFeita=[];J.ordemErros=0;
+  corpo=`<p class="jq">Monte a peça <b>${esc(e.peca)}</b> de cima para baixo: toque nas partes na ordem certa.</p>
+   <ol class="vert" id="j-ordem"></ol><div class="jogo-ops">${jMist(e.partes.map((p,k)=>k)).map(k=>`<button class="bt" data-jord="${k}">${esc(e.partes[k][0])}</button>`).join('')}</div>`;}
+ else{
+  if(d.t==='peca'){corpo=`<p class="jq"><b>Gatilho do enunciado:</b> ${realcar(esc(e.quando))}</p><p class="jq">Qual é a peça?</p>`;ops=jOpcoes(e.peca,E.map(x=>x.peca));d.certa=e.peca;}
+  if(d.t==='fund'){corpo=`<p class="jq">Peça: <b>${esc(e.peca)}</b>. Além da CF, art. 144, § 4º, e da Lei 12.830/2013, art. 2º, § 1º, qual é a fundamentação do <b>preâmbulo</b>?</p>`;d.certa=jPre(e);ops=jOpcoes(d.certa,E.map(jPre));}
+  if(d.t==='parte'){const p=e.partes[d.k],mesmo=E.flatMap(x=>x.partes).filter(q=>q[0].split(' —')[0]===p[0].split(' —')[0]).map(q=>q[1]);
+   corpo=`<p class="jq">Peça: <b>${esc(e.peca)}</b> · parte <span class="rot">${esc(p[0])}</span> — o que vai aqui?</p>`;d.certa=p[1];
+   ops=jOpcoes(p[1],mesmo.length>=4?mesmo:E.flatMap(x=>x.partes.map(q=>q[1])));}
+  if(d.t==='art'){const p=e.partes[d.k];const pool=E.flatMap(x=>x.partes.flatMap(q=>jTokens(q[1])));
+   corpo=`<p class="jq">Peça: <b>${esc(e.peca)}</b> · parte <span class="rot">${esc(p[0])}</span> — complete o artigo:</p><p class="jtexto">${esc(p[1]).split(esc(d.a)).join('<span class="lacuna">_____</span>')}</p>`;d.certa=d.a;ops=jOpcoes(d.a,pool);}
+  d.ops=ops;
+  corpo+=`<div class="jogo-ops lista">${ops.map((o,n)=>`<button class="bt" data-jop="${n}">${realcar(esc(o))}</button>`).join('')}</div>`;}
+ $('tela').innerHTML=`<div class="card jogo">
+  <div class="topo"><button class="bt" data-jogo="menu">← Menu do jogo</button><span class="passo">Desafio <b>${J.pos+1}</b>/${J.fila.length} · ⭐ <b>${J.pts}</b> pts · 🔥 ${J.seq}</span></div>
+  <div class="tags"><span class="tag">${JNOME[d.t]}</span>${J.fila.slice(0,J.pos).some(x=>x===d)?'<span class="tag novo">🔁 repetição</span>':''}</div>
+  ${corpo}<div id="j-fb"></div></div>`;
+}
+function jogoAcerto(ok,explica){
+ const d=J.fila[J.pos];J.resp=true;
+ if(ok){J.acertos++;J.seq++;J.melhorSeq=Math.max(J.melhorSeq,J.seq);J.pts+=10+Math.min(J.seq-1,5)*2;}
+ else{J.erros++;J.seq=0;J.fila.splice(Math.min(J.pos+4,J.fila.length),0,d);}
+ const fim=J.pos>=J.fila.length-1;
+ $('j-fb').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'✔️ Isso!':'✖️ Ainda não — este desafio volta daqui a 3.'}</div>${explica||''}
+  <div class="bt-lin"><button class="bt pri" data-jogo="${fim?'fim':'prox'}">${fim?'🏁 Ver resultado':'Próximo →'}</button></div>`;
+ const fb=$('j-fb');if(fb&&fb.scrollIntoView)fb.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function jogoOpcao(n){const d=J.fila[J.pos];if(J.resp)return;const ok=d.ops[n]===d.certa,E=jEsq(),e=E[d.i];
+ document.querySelectorAll('[data-jop]').forEach((b,k)=>{b.disabled=true;if(d.ops[k]===d.certa)b.classList.add('sel-ok');else if(k===n)b.classList.add('sel-no')});
+ jogoAcerto(ok,`<div class="com"><div class="corpo"><p class="just"><b>Esqueleto de ${esc(e.peca)}:</b></p><ol class="vert">${e.partes.map(p=>`<li><span class="rot">${esc(p[0])}</span>${realcar(esc(p[1]))}</li>`).join('')}</ol></div></div>`);}
+function jogoOrdem(k,btn){const d=J.fila[J.pos],e=jEsq()[d.i];if(J.resp)return;
+ if(k===J.ordemFeita.length){J.ordemFeita.push(k);btn.disabled=true;btn.classList.add('sel-ok');
+  $('j-ordem').insertAdjacentHTML('beforeend',`<li><span class="rot">${esc(e.partes[k][0])}</span>${realcar(esc(e.partes[k][1]))}</li>`);
+  if(J.ordemFeita.length===e.partes.length)jogoAcerto(J.ordemErros===0,J.ordemErros?`<p class="dica">Você errou a ordem ${J.ordemErros} vez(es) — refaça mais adiante.</p>`:'');}
+ else{J.ordemErros++;btn.classList.add('sel-no');setTimeout(()=>btn.classList.remove('sel-no'),600);}}
+function jogoFim(){
+ let rec={};try{rec=JSON.parse(localStorage.getItem(JOGO_CHAVE)||'{}')}catch(e){}
+ const novo=J.pts>(rec.pts||0);rec={pts:Math.max(J.pts,rec.pts||0),seq:Math.max(J.melhorSeq,rec.seq||0),partidas:(rec.partidas||0)+1};
+ try{localStorage.setItem(JOGO_CHAVE,JSON.stringify(rec))}catch(e){}
+ $('tela').innerHTML=`<div class="card jogo"><h2>🏁 Fim da rodada</h2>
+  <div class="nums"><div class="num"><b>${J.pts}</b><small>pontos</small></div><div class="num"><b>${J.acertos}</b><small>acertos</small></div><div class="num"><b>${J.erros}</b><small>erros (repetidos)</small></div><div class="num"><b>${J.melhorSeq}</b><small>maior sequência</small></div></div>
+  <p class="dica">${novo?'🏆 <b>Novo recorde!</b> ':''}Recorde: <b>${rec.pts}</b> pts · partidas jogadas: <b>${rec.partidas}</b>.</p>
+  <div class="bt-lin"><button class="bt pri" data-jogo="iniciar-de-novo">🔁 Jogar de novo</button><button class="bt" data-jogo="menu">Menu do jogo</button><button class="bt" data-jogo="voltar">← Voltar ao bloco</button></div></div>`;
+}
+function jogoAcao(a){
+ if(a==='abrir'||a==='menu')return jogoMenu();
+ if(a==='iniciar')return jogoIniciar();
+ if(a==='iniciar-de-novo'){Object.assign(J,{fila:jGerar(),pos:0,pts:0,seq:0,melhorSeq:0,acertos:0,erros:0});return jogoTela();}
+ if(a==='prox'){J.pos++;return jogoTela();}
+ if(a==='fim')return jogoFim();
+ if(a==='voltar')return telaItem();
 }
 function comentarioHTML(it){
  let c=it.c||'', justif=c, apro='';
@@ -289,11 +401,16 @@ document.addEventListener('click',e=>{
    const nx=document.querySelector('[data-nav="1"]');if(nx)nx.disabled=false;return}
  const nv=e.target.closest('[data-nav]');if(nv){pos+=+nv.dataset.nav;if(pos<0)pos=0;if(pos>=ordem.length)pos=ordem.length-1;salvarFila();telaItem();scrollTo(0,0);return}
  const ex=e.target.closest('[data-backup]');if(ex){backup(ex.dataset.backup);return}
+ const jg=e.target.closest('[data-jogo]');if(jg){e.preventDefault();jogoAcao(jg.dataset.jogo);scrollTo(0,0);return}
+ const jt=e.target.closest('[data-jtipo]');if(jt){J.tipo=jt.dataset.jtipo;const s=$('j-peca');if(s)J.peca=+s.value;jogoMenu();return}
+ const jo=e.target.closest('[data-jop]');if(jo&&!jo.disabled){jogoOpcao(+jo.dataset.jop);return}
+ const jr=e.target.closest('[data-jord]');if(jr&&!jr.disabled){jogoOrdem(+jr.dataset.jord,jr);return}
 });
 /* Enter avança para a próxima depois de responder; ← / → navegam */
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName))return;
  if(!bloco)return;
+ if(document.querySelector('.card.jogo'))return; // no Jogo das Peças, teclas não navegam as assertivas
  if(e.key==='Enter'){ if(!respondeu)return; const nx=document.querySelector('[data-nav="1"]'); if(nx&&!nx.disabled){e.preventDefault();pos+=1;if(pos>=ordem.length)pos=ordem.length-1;telaItem();scrollTo(0,0);} }
  else if(e.key==='ArrowRight'&&respondeu){ const nx=document.querySelector('[data-nav="1"]'); if(nx&&!nx.disabled){e.preventDefault();pos+=1;telaItem();scrollTo(0,0);} }
  else if(e.key==='ArrowLeft'){ if(pos>0){e.preventDefault();pos-=1;telaItem();scrollTo(0,0);} }
