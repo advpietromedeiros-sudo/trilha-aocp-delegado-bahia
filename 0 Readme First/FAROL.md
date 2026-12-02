@@ -2,11 +2,11 @@
 
 > Estado, tarefas e o que ficou rodando. Atualizado a cada ~15 min de trabalho e no fechamento.
 
-**Última atualização:** 02/12/2026, 09h55.
+**Última atualização:** 02/12/2026, 09h53.
 
 ## Estado
 
-- 🆕 **02/12/2026, 09h55 — Jogo das Peças reforçado** (pedido do titular: mais ênfase em montar a peça, fundamentação e
+- 🆕 **02/12/2026, 09h53 — Jogo das Peças reforçado** (pedido do titular: mais ênfase em montar a peça, fundamentação e
   completar artigo; foco nos requisitos do Direito; descobrir a peça por casos de prova). 8 modos: + 🧩 Requisitos do
   Direito (partes DIREITO de cada peça) e 🕵️ Descubra a peça pelo caso (30 casos autorais em `casos` do b9, cobrindo as
   19 peças, com o "porquê" e os artigos). Complete o artigo passa a cobrir TODOS os artigos; Fundamentação pergunta
