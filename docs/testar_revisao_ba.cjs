@@ -24,9 +24,9 @@ const B = w.REV_DELBA;
 prova("os dados carregam com os 11 blocos", Array.isArray(B) && B.length === 11, String(B && B.length));
 const b1 = B[0];
 const tamanhos = B.map(b => b.itens.length);
-prova("os blocos têm 50, 50, 50, 50, 100, 50, 110, 54, 58, 53 e 33 assertivas", JSON.stringify(tamanhos) === JSON.stringify([50, 50, 50, 50, 100, 50, 110, 54, 58, 53, 33]), tamanhos.join(","));
+prova("os blocos têm 50, 50, 50, 50, 100, 50, 110, 54, 98, 53 e 33 assertivas", JSON.stringify(tamanhos) === JSON.stringify([50, 50, 50, 50, 100, 50, 110, 54, 98, 53, 33]), tamanhos.join(","));
 const total = B.reduce((n, b) => n + b.itens.length, 0);
-prova("o total é de 658 assertivas", total === 658, String(total));
+prova("o total é de 698 assertivas", total === 698, String(total));
 
 // integridade de cada item (os dois blocos)
 const todos = B.flatMap(b => b.itens);

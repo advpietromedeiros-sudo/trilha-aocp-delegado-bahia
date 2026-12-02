@@ -2,9 +2,16 @@
 
 > Estado, tarefas e o que ficou rodando. Atualizado a cada ~15 min de trabalho e no fechamento.
 
-**Última atualização:** 01/12/2026, 21h35.
+**Última atualização:** 02/12/2026, 08h33.
 
 ## Estado
+
+- 🆕 **02/12/2026, 08h33 — Bloco 9: revisão do CAPÍTULO DA PRISÃO PREVENTIVA (+40 itens, b9 com 98)** — pedido do
+  titular, para a peça. Cobre CPP arts. 282, 310, 310-A, 311 a 316, 318 a 318-B, LMP art. 20 e Lei 15.358, art. 2º,
+  §§ 7º e 9º, com as alterações das Leis 13.964/2019, 15.272/2025 (art. 310, §§ 5º e 6º; 310-A; 312, §§ 3º e 4º —
+  vedada a preventiva por gravidade abstrata), 15.358/2026 (art. 310, caput por videoconferência e §§ 7º a 9º; 313, V)
+  e 15.487/2026 (313, VI — crimes sexuais contra criança). Cartão do método com a seção "CAPÍTULO DA PREVENTIVA — artigo
+  por artigo"; esqueletos da preventiva e da conversão ajustados. Conferidor 40 OK. Total: 11 blocos / 698.
 
 - 🆕 **01/12/2026, 21h35 — Revisão Dirigida: Blocos 10 e 11 com REVISÃO ESPAÇADA + BACKUP para o tablet** (pedidos do
   titular). Bloco 10 (53): penas, qualificadoras e causas de aumento dos principais crimes do edital (CP e leis
