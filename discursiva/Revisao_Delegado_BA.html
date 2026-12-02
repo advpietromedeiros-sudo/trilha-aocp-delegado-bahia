@@ -69,6 +69,13 @@ details.esq .quando{margin:6px 0 8px;font-size:.92em;color:#4a5a70;text-align:ju
 ol.vert{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid var(--azul2)}
 ol.vert li{position:relative;margin:0 0 10px;padding-left:10px;text-align:justify}
 ol.vert li::before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--azul2)}
+/* 02/12/2026 — versão correta (decorar) e refazer as erradas */
+.versao{margin:12px 0;padding:12px 14px;border:2px solid #2e7d32;border-radius:12px;background:#f1f8f2}
+.versao .lbl{display:block;font-weight:800;color:#1b5e20;margin-bottom:6px}
+.versao .assert.corrigida{margin:0;text-align:left}
+.versao mark.corr{background:#c8e6c9;color:#1b5e20;font-weight:800;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px;padding:0 2px;border-radius:3px}
+.versao .orig{margin:8px 0 0;font-size:.9em;color:#6b7686;text-align:left}
+.erradas-card{border:2px solid #b71c1c}
 .jogo-chamada{display:flex;flex-direction:column;gap:6px;margin:10px 0 12px;padding:12px;border:2px solid var(--azul2);border-radius:12px;background:#fff}
 .jogo-chamada small{color:#4a5a70;text-align:justify}
 .jogo-modos{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -186,8 +193,9 @@ function home(){
    return `<button class="bloco" data-bloco="${bi}"><div class="tt">${esc(b.titulo)}</div>
      <div class="meta">${b.itens.length} assertivas · ${esc(b.sub||'')}</div>
      <div class="prog"><i style="width:${pct}%"></i></div>
-     <span class="selo ${feitos===b.itens.length?'feito':'pend'}">${feitos}/${b.itens.length} feitas · ${ac} certas</span></button>`;
+     <span class="selo ${feitos===b.itens.length?'feito':'pend'}">${feitos}/${b.itens.length} feitas · ${ac} certas${erradasRefs(bi).length?` · <b>${erradasRefs(bi).length} erradas</b>`:''}</span></button>`;
  }).join('');
+ const nErrT=erradasRefs(null).length;
  $('tela').innerHTML=`<div class="card hero">
     <h2>Como revisar</h2>
     <p>Leia a assertiva, marque <b>Certo</b> ou <b>Errado</b> e confira o comentário: a <b>justificativa</b> vem separada do <b>aprofundamento (mini‑aula)</b>, e as <b>pegadinhas</b> ficam <span class="peg">em vermelho</span>. O foco é o que a banca <b>AOCP</b> mais cobra para Delegado na Bahia: letra de lei, legislação local e atualizações.</p>
@@ -199,6 +207,9 @@ function home(){
     </div>
     <p class="dica">Dica: aperte <kbd>G</kbd> a qualquer momento para abrir a paleta e grifar. Seu progresso e os grifos ficam salvos neste navegador.</p>
    </div>
+   <div class="card erradas-card"><h2>🔁 Refazer as que errei</h2>
+    <p class="dica">${nErrT?`Você tem <b>${nErrT}</b> assertiva(s) cuja última resposta foi errada, em todos os blocos. Refaça até zerar: ao acertar, ela sai da lista.`:'Nenhuma assertiva errada no momento. Quando errar, ela aparece aqui para refazer.'}</p>
+    ${nErrT?`<div class="bt-lin"><button class="bt pri" data-erradas="all">🔁 Refazer as ${nErrT} que errei</button></div>`:''}</div>
    <div class="card"><h2>Blocos de estudo</h2><div class="blocos">${cards}</div></div>
    <div class="card backup"><h2>💾 Backup — levar o progresso para o tablet</h2>
     <p class="dica"><b>Exportar</b> salva respostas, filas de repetição e grifos num arquivo (e no código abaixo). No tablet, abra esta mesma página e use <b>Importar</b> com o arquivo ou colando o código.</p>
@@ -247,13 +258,35 @@ function abrir(bi){ bloco=BLOCOS[bi];ordem=bloco.itens.map((_,i)=>i);rep=ordem.m
   telaItem(); }
 function repetirEm(n){ const alvo=Math.min(pos+n,ordem.length); ordem.splice(alvo,0,ordem[pos]); rep.splice(alvo,0,true);
   salvarFila(); const v=$('rep-msg'); if(v)v.textContent=`🔁 Vai voltar daqui a ${n} assertivas.`; }
+/* 02/12/2026 — "REFAZER AS QUE ERREI" (pedido do titular): bloco virtual com as assertivas cuja última resposta foi
+   errada (st.resp[...].ok===false), de todos os blocos ou de um só. Acertou na refação → sai da lista. */
+function chaveDe(i){return bloco&&bloco.keys?bloco.keys[i]:bloco.id+':'+i}
+function erradasRefs(bi){const out=[];BLOCOS.forEach((b,x)=>{if(bi!=null&&bi!==x)return;b.itens.forEach((_,i)=>{const r=st.resp[b.id+':'+i];if(r&&r.ok===false)out.push({x,i})})});return out}
+function abrirErradas(bi){const refs=erradasRefs(bi);
+ if(!refs.length){alert0('Nenhuma assertiva errada '+(bi==null?'nos blocos':'neste bloco')+' — parabéns!');return}
+ bloco={id:'erradas',titulo:'🔁 Refazer as que errei'+(bi==null?'':' — '+BLOCOS[bi].curto),refazer:true,
+   itens:refs.map(r=>BLOCOS[r.x].itens[r.i]),keys:refs.map(r=>BLOCOS[r.x].id+':'+r.i),origem:refs.map(r=>BLOCOS[r.x].curto)};
+ ordem=bloco.itens.map((_,i)=>i);rep=ordem.map(()=>false);pos=0;telaItem();}
+function alert0(t){const m=document.createElement('div');m.className='fb ok';m.textContent=t;const c=$('tela').querySelector('.card');(c||$('tela')).prepend(m);setTimeout(()=>m.remove(),3500)}
+/* 02/12/2026 — VERSÃO CORRETA: nas assertivas de gabarito ERRADO com o campo "v", depois de responder a assertiva se
+   transforma na frase correta para decorar; as palavras trocadas ficam destacadas (diferença por palavras, LCS). */
+function difPalavras(a,v){const A=a.split(/\s+/),V=v.split(/\s+/),n=A.length,m=V.length,L=Array.from({length:n+1},()=>new Array(m+1).fill(0));
+ const nz=w=>w.toLowerCase().replace(/[.,;:()"“”]/g,'');
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=nz(A[i])===nz(V[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const mud=new Array(m).fill(true);let i=0,j=0;while(i<n&&j<m){if(nz(A[i])===nz(V[j])){mud[j]=false;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+ return V.map((w,k)=>mud[k]?'<mark class="corr">'+esc(w)+'</mark>':esc(w)).join(' ').replace(/<\/mark> <mark class="corr">/g,' ');}
+function versaoCorretaHTML(it){if(it.g!=='E'||!it.v)return '';
+ return `<div class="versao"><span class="lbl">✍️ Versão correta — decore assim</span><p class="assert corrigida">${difPalavras(it.a,it.v)}</p><p class="orig">Como estava: <s>${esc(it.a)}</s></p></div>`;}
 function telaItem(){
  respondeu=false;
- const it=bloco.itens[ordem[pos]], key=bloco.id+':'+ordem[pos], prev=st.resp[key];
- const feitos=bloco.itens.filter((_,i)=>st.resp[bloco.id+':'+i]).length, ac=bloco.itens.filter((_,i)=>{const r=st.resp[bloco.id+':'+i];return r&&r.ok}).length;
+ const it=bloco.itens[ordem[pos]], key=chaveDe(ordem[pos]), prev=st.resp[key];
+ const feitos=bloco.itens.filter((_,i)=>st.resp[chaveDe(i)]).length, ac=bloco.itens.filter((_,i)=>{const r=st.resp[chaveDe(i)];return r&&r.ok}).length;
+ const biAtual=BLOCOS.indexOf(bloco), nErr=biAtual>=0?erradasRefs(biAtual).length:0;
  $('tela').innerHTML=`<div class="card">
    <div class="topo"><button class="bt" data-home="1">← Blocos</button>
-     <span class="passo"><b>${pos+1}</b> / ${ordem.length} · ${ac} certas de ${feitos}</span></div>
+     <span class="passo"><b>${pos+1}</b> / ${ordem.length} · ${bloco.refazer?`${bloco.itens.length-ac} ainda erradas`:`${ac} certas de ${feitos}`}</span></div>
+   ${bloco.refazer?`<p class="dica"><b>${esc(bloco.titulo)}</b> · origem: ${esc(bloco.origem[ordem[pos]])}. Acertou? Ela sai da lista de erradas.</p>`:''}
+   ${nErr?`<div class="bt-lin"><button class="bt" data-erradas="${biAtual}">🔁 Só as erradas deste bloco (${nErr})</button></div>`:''}
    ${metodoHTML(feitos===0)}
    <div class="tags"><span class="tag">${esc(it.disc)}</span>${it.tema?`<span class="tag">${esc(it.tema)}</span>`:''}${it.ba?'<span class="tag ba">🏛️ Bahia</span>':''}${it.novo?'<span class="tag novo">🆕 atualização</span>':''}</div>
    <p class="assert">${esc(it.a)}</p>
@@ -261,7 +294,7 @@ function telaItem(){
    <div class="ce"><button class="bt c" data-ce="C">✔️ Certo</button><button class="bt e" data-ce="E">✖️ Errado</button></div>
    ${rep[pos]?'<p class="dica"><b>🔁 Repetição</b> — responda de novo, sem olhar o comentário.</p>':''}
    <div id="pos"></div></div>`;
- if(prev&&!rep[pos])mostrar(prev.marcou);
+ if(prev&&!rep[pos]&&!bloco.refazer)mostrar(prev.marcou);
 }
 /* 01/12/2026 — blocos com "metodo" (lista de {t, l[]}) mostram o cartão do método no topo; aberto até a 1ª resposta */
 function metodoHTML(aberto){
@@ -411,9 +444,10 @@ function comentarioHTML(it){
 }
 function mostrar(marcou){
  respondeu=true;
- const it=bloco.itens[ordem[pos]], ok=marcou===it.g, key=bloco.id+':'+ordem[pos], last=pos>=ordem.length-1;
+ const it=bloco.itens[ordem[pos]], ok=marcou===it.g, key=chaveDe(ordem[pos]), last=pos>=ordem.length-1;
  st.resp[key]={marcou,ok};salvar();salvarFila();
  $('pos').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'✔️ Você acertou!':'✖️ Não foi dessa vez.'} <span style="font-weight:600">Gabarito: ${it.g==='C'?'CERTO':'ERRADO'}.</span></div>
+   ${versaoCorretaHTML(it)}
    ${comentarioHTML(it)}
    ${bloco.espacada?`<div class="repetir${ok?'':' errou'}"><span>🔁 Repetir em:</span>${[2,3,4,5,6,7].map(n=>`<button class="bt" data-rep="${n}">${n}</button>`).join('')}<small id="rep-msg">${ok?'Opcional: reforce mesmo acertando.':'Errou? Escolha quando revê-la.'}</small></div>`:''}
    <div class="bt-lin"><button class="bt" data-nav="-1" ${pos===0?'disabled':''}>← Anterior</button>
@@ -432,6 +466,7 @@ document.addEventListener('click',e=>{
  const rp=e.target.closest('[data-rep]');if(rp&&!rp.disabled){repetirEm(+rp.dataset.rep);document.querySelectorAll('[data-rep]').forEach(b=>b.disabled=true);rp.classList.add('pri');
    const nx=document.querySelector('[data-nav="1"]');if(nx)nx.disabled=false;return}
  const nv=e.target.closest('[data-nav]');if(nv){pos+=+nv.dataset.nav;if(pos<0)pos=0;if(pos>=ordem.length)pos=ordem.length-1;salvarFila();telaItem();scrollTo(0,0);return}
+ const er=e.target.closest('[data-erradas]');if(er){abrirErradas(er.dataset.erradas==='all'?null:+er.dataset.erradas);scrollTo(0,0);return}
  const ex=e.target.closest('[data-backup]');if(ex){backup(ex.dataset.backup);return}
  const jg=e.target.closest('[data-jogo]');if(jg){e.preventDefault();jogoAcao(jg.dataset.jogo);scrollTo(0,0);return}
  const jt=e.target.closest('[data-jtipo]');if(jt){J.tipo=jt.dataset.jtipo;const s=$('j-peca');if(s)J.peca=+s.value;jogoMenu();return}

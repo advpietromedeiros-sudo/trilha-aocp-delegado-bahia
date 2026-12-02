@@ -130,5 +130,26 @@ prova("Descubra a peça pelo caso: mostra o caso, e a resposta traz o porquê e 
 w.eval("J.pos=J.fila.length"); w.eval("jogoTela()");
 prova("o fim da rodada grava o recorde (entra no backup)", /Fim da rodada/.test(d.body.textContent) && !!JSON.parse(w.localStorage.getItem("revdelba:jogo") || "{}").partidas);
 
+// 02/12/2026 — VERSÃO CORRETA (decorar) e REFAZER AS QUE ERREI
+prova("toda assertiva de gabarito ERRADO tem a versão correta (campo v), diferente da original", B.every(b => b.itens.every(it => it.g !== "E" || (it.v && it.v !== it.a))));
+w.eval("home()");
+d.querySelector('[data-bloco="0"]').click();
+const iE = B[0].itens.findIndex((x, k) => x.g === "E" && k > 1);
+w.eval(`pos=ordem.indexOf(${iE});telaItem()`);
+d.querySelector('[data-ce="C"]').click();
+const vcor = d.querySelector(".versao .corrigida");
+prova("ao responder uma ERRADA, a assertiva vira a versão correta, com o trecho trocado destacado e a original riscada", !!vcor && vcor.textContent.replace(/\s+/g, " ").trim() === B[0].itens[iE].v.replace(/\s+/g, " ").trim() && !!d.querySelector(".versao mark.corr") && !!d.querySelector(".versao .orig s"));
+d.querySelector("[data-home]").click();
+const nErr = w.eval("erradasRefs(null).length");
+prova("a tela inicial mostra o botão Refazer as que errei, com a contagem", nErr >= 2 && !!d.querySelector('[data-erradas="all"]') && new RegExp("Refazer as " + nErr + " que errei").test(d.body.textContent), String(nErr));
+d.querySelector('[data-erradas="all"]').click();
+const itR = w.eval("bloco.itens[0]"), k0 = w.eval("bloco.keys[0]");
+prova("o modo Refazer abre só as erradas, sem mostrar o gabarito antes", w.eval("bloco.refazer") === true && w.eval("bloco.itens.length") === nErr && !d.querySelector(".com"));
+{ const bce = d.querySelector(`[data-ce="${itR.g}"]`); if (bce) bce.click(); }
+const salvo2 = JSON.parse(w.localStorage.getItem("revdelba:v1") || "{}");
+prova("acertar na refação grava no bloco de origem e tira a assertiva da lista de erradas", salvo2.resp[k0] && salvo2.resp[k0].ok === true && w.eval("erradasRefs(null).length") === nErr - 1);
+w.eval("abrir(0)");
+prova("dentro de um bloco aparece o botão Só as erradas deste bloco", !!d.querySelector('[data-erradas="0"]') || w.eval("erradasRefs(0).length") === 0);
+
 if (AUTO) { console.log(falhas ? "AUTOTESTE OK: o defeito plantado foi acusado" : "AUTOTESTE FALHOU: o defeito passou"); process.exit(falhas ? 0 : 1); }
 console.log(falhas ? `❌ ${falhas} falha(s)` : "✅ revisão Delegado-BA verde"); process.exit(falhas ? 1 : 0);

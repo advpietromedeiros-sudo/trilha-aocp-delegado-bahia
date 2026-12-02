@@ -2,9 +2,16 @@
 
 > Estado, tarefas e o que ficou rodando. Atualizado a cada ~15 min de trabalho e no fechamento.
 
-**Última atualização:** 02/12/2026, 10h14.
+**Última atualização:** 02/12/2026, 10h22.
 
 ## Estado
+
+- 🆕 **02/12/2026, 10h22 — Revisão Dirigida: VERSÃO CORRETA nas 265 Erradas + REFAZER AS QUE ERREI** (pedido do titular).
+  Ao responder uma assertiva de gabarito ERRADO, ela vira a frase correta para decorar, com o trecho trocado em verde e a
+  original riscada. As 265 versões foram escritas a partir do comentário conferido e validadas por programa (todo número
+  presente no comentário/assertiva); gravadas num mapa pelo texto da assertiva no fim do arquivo de dados. Na tela
+  inicial, "🔁 Refazer as que errei" junta as assertivas cuja última resposta foi errada (todos os blocos) e, em cada
+  bloco, "Só as erradas deste bloco"; acertar tira da lista. Teste: 7 provas novas.
 
 - 🆕 **02/12/2026, 10h14 — Bloco 9: +38 Certo/Errado de Hediondos (Lei 8.072/1990, 14), Prisão Temporária (Lei
   7.960/1989, 12) e Lei 9.807/1999 (proteção e réu colaborador, 12)** — pedido do titular. Conferidor 38 OK no texto
