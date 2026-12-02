@@ -2,9 +2,15 @@
 
 > Estado, tarefas e o que ficou rodando. Atualizado a cada ~15 min de trabalho e no fechamento.
 
-**Última atualização:** 02/12/2026, 08h58.
+**Última atualização:** 02/12/2026, 09h55.
 
 ## Estado
+
+- 🆕 **02/12/2026, 09h55 — Jogo das Peças reforçado** (pedido do titular: mais ênfase em montar a peça, fundamentação e
+  completar artigo; foco nos requisitos do Direito; descobrir a peça por casos de prova). 8 modos: + 🧩 Requisitos do
+  Direito (partes DIREITO de cada peça) e 🕵️ Descubra a peça pelo caso (30 casos autorais em `casos` do b9, cobrindo as
+  19 peças, com o "porquê" e os artigos). Complete o artigo passa a cobrir TODOS os artigos; Fundamentação pergunta
+  também os artigos de cada parte; rodada mista por cota (ordem 3, fund 3, art 4, req 3, caso 3, peça 1, parte 1).
 
 - 🆕 **02/12/2026, 08h58 — Bloco 9: 🎮 Jogo das Peças** (pedido do titular: um jogo para decorar a estrutura, o texto e
   a fundamentação das peças). Botão dentro de "🦴 Esqueletos por peça". 5 desafios sobre os 19 esqueletos: Monte a peça

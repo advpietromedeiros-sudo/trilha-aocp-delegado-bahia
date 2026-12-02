@@ -103,7 +103,7 @@ prova("importar um código inválido é recusado sem apagar nada", w.importarTex
 { const hb = d.querySelector("[data-home]"); if (hb) hb.click(); } d.querySelector('[data-bloco="8"]').click();
 prova("o bloco 9 tem o botão do Jogo das Peças dentro dos esqueletos", !!d.querySelector('details.esqueletos [data-jogo="abrir"]'));
 d.querySelector('[data-jogo="abrir"]').click();
-prova("o jogo abre com os 6 modos e a escolha da peça", d.querySelectorAll("[data-jtipo]").length === 6 && d.querySelectorAll("#j-peca option").length === B[8].esqueletos.length + 1);
+prova("o jogo abre com os 8 modos e a escolha da peça", d.querySelectorAll("[data-jtipo]").length === 8 && d.querySelectorAll("#j-peca option").length === B[8].esqueletos.length + 1);
 // modo "Monte a peça", só a 1ª peça: tocar na ordem certa completa e dá acerto
 d.querySelector('[data-jtipo="ordem"]').click(); d.getElementById("j-peca").value = "0"; d.querySelector('[data-jogo="iniciar"]').click();
 const nPartes = B[8].esqueletos[0].partes.length;
@@ -120,8 +120,13 @@ const certa2 = w.eval("J.fila[J.pos].ops.indexOf(J.fila[J.pos].certa)"), antes =
 d.querySelector(`[data-jop="${(certa2 + 1) % 4}"]`).click();
 prova("errar reinsere o desafio 3 posições adiante", !!d.querySelector("#j-fb .fb.no") && w.eval("J.fila.length") === antes + 1 && w.eval("J.fila[J.pos+4]===J.fila[J.pos]"));
 // os desafios de fundamentação, parte e artigo existem e têm 4 opções com a certa entre elas
-const tipos = ["fund", "parte", "art"].map(t => { w.eval(`J.tipo='${t}';J.peca=-1;J.fila=jGerar();J.pos=0`); w.eval("jogoTela()"); return d.querySelectorAll("[data-jop]").length === 4 && w.eval("J.fila[0].ops.includes(J.fila[0].certa)"); });
+const tipos = ["fund", "parte", "art", "req", "caso"].map(t => { w.eval(`J.tipo='${t}';J.peca=-1;J.fila=jGerar();J.pos=0`); w.eval("jogoTela()"); return d.querySelectorAll("[data-jop]").length === 4 && w.eval("J.fila[0].ops.includes(J.fila[0].certa)"); });
 prova("Fundamentação, O que vai nesta parte? e Complete o artigo geram 4 opções com a correta", tipos.every(Boolean), tipos.join());
+const cobertura = w.eval(`(()=>{J.peca=-1;const E=jEsq();const tot=E.reduce((n,e)=>n+e.partes.reduce((m,p)=>m+jTokens(p[1]).length,0),0);J.tipo='art';J.peca=0;const um=jGerar().length;const esp=E[0].partes.reduce((m,p)=>m+jTokens(p[1]).length,0);J.tipo='fund';const f=jGerar().filter(x=>x.k!==undefined).length;J.tipo='mix';J.peca=-1;const mix=jGerar();const c={};mix.forEach(x=>c[x.t]=(c[x.t]||0)+1);return {tot,um,esp,f,mix:mix.length,c,casos:jCasos().length}})()`);
+prova("Complete o artigo cobre TODOS os artigos da peça, Fundamentação pergunta cada parte, e a rodada mista prioriza montar, fundamentar, artigo, requisitos e casos", cobertura.um === cobertura.esp && cobertura.esp > 5 && cobertura.f >= 4 && cobertura.mix === 18 && cobertura.c.art === 4 && cobertura.c.ordem === 3 && cobertura.c.fund === 3 && cobertura.c.req === 3 && cobertura.c.caso === 3 && cobertura.casos >= 30, JSON.stringify(cobertura));
+w.eval("J.tipo='caso';J.peca=-1;J.fila=jGerar();J.pos=0;jogoTela()");
+const cc = w.eval("J.fila[0].ops.indexOf(J.fila[0].certa)"); d.querySelector(`[data-jop="${cc}"]`).click();
+prova("Descubra a peça pelo caso: mostra o caso, e a resposta traz o porquê e o esqueleto", /Caso de prova/.test(d.body.textContent) && /Por quê:/.test(d.getElementById("j-fb").textContent) && !!d.querySelector("#j-fb ol.vert"));
 w.eval("J.pos=J.fila.length"); w.eval("jogoTela()");
 prova("o fim da rodada grava o recorde (entra no backup)", /Fim da rodada/.test(d.body.textContent) && !!JSON.parse(w.localStorage.getItem("revdelba:jogo") || "{}").partidas);
 

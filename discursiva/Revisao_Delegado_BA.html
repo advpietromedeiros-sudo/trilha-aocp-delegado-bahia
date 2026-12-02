@@ -85,7 +85,7 @@ ol.vert li::before{content:"";position:absolute;left:-21px;top:5px;width:11px;he
 .jogo .rot{font-weight:800;color:var(--azul2)}
 .jogo .jtopo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .jogo .jtopo .bt{padding:8px 14px;white-space:nowrap}
-.jogo ol.vert li,.jogo .jtexto,.jogo .jq{text-align:left;hyphens:auto}
+.jogo ol.vert li,.jogo .jtexto,.jogo .jq,.jogo .just{text-align:left;hyphens:auto}
 .jogo .jtexto b,.jogo-ops b{color:var(--tinta)}
 .jogo-ops .bt:disabled{opacity:.55}
 .jogo-ops .bt.sel-ok,.jogo-ops .bt.sel-ok:disabled{opacity:1;background:#e8f5e9;border:2px solid #2e7d32;color:#1b5e20}
@@ -282,7 +282,12 @@ function metodoHTML(aberto){
    Recorde salvo em revdelba:jogo (entra no backup). ===== */
 const J={fila:[],pos:0,pts:0,seq:0,melhorSeq:0,acertos:0,erros:0,tipo:'mix',peca:-1,resp:false,ordemFeita:[],ordemErros:0};
 const JOGO_CHAVE='revdelba:jogo';
-const JNOME={mix:'🎲 Rodada mista',ordem:'🧱 Monte a peça',peca:'🎯 Qual é a peça?',fund:'⚖️ Fundamentação',parte:'📝 O que vai nesta parte?',art:'🔎 Complete o artigo'};
+const JNOME={mix:'🎲 Rodada mista',ordem:'🧱 Monte a peça',fund:'⚖️ Fundamentação',art:'🔎 Complete o artigo',req:'🧩 Requisitos do Direito',caso:'🕵️ Descubra a peça pelo caso',peca:'🎯 Qual é a peça? (gatilho)',parte:'📝 O que vai nesta parte?'};
+/* 02/12/2026, 09h50 — pedido do titular: mais ênfase em Monte a peça, Fundamentação e Complete o artigo ("decorar todos
+   os artigos... toda a fundamentação"), foco nos requisitos das partes do DIREITO e casos de prova para descobrir a peça.
+   A rodada mista sorteia por cota: ordem 3, fund 3, art 4, req 3, caso 3, peca 1, parte 1 (18 desafios). */
+const JCOTA={ordem:3,fund:3,art:4,req:3,caso:3,peca:1,parte:1};
+const JSEMFUND=/^(ENDEREÇAMENTO|CABEÇALHO|PREÂMBULO|FECHO)/;
 const RE_ART=/\barts?\.\s?\d+(?:-[A-Z])?º?(?:-[A-Z])?(?:,\s?§§?\s?\d+º?(?:-[A-Z])?)?(?:,\s?[IVX]+\b)?/g;
 const RE_LEI=/\b(?:Lei|LC|Lei Complementar)\s(?:nº\s)?\d{1,2}\.\d{3}(?:\/\d{4})?|\b(?:CPP|CF|CTB|ECA|LMP|CTN|CP)\b/g;
 function jFmt(t){return esc(t).replace(RE_ART,m=>'<b>'+m+'</b>').replace(RE_LEI,m=>'<b>'+m+'</b>')}
@@ -291,19 +296,24 @@ function jMist(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(M
 function jTokens(t){return [...new Set((String(t).match(RE_ART)||[]).map(s=>s.trim()))]}
 function jPre(e){const p=e.partes.find(p=>/PREÂMBULO/.test(p[0]));if(!p)return null;const m=p[1].match(/Lei 12\.830\/2013 e (.*?), vem REPRESENTAR/);return m?m[1]:null}
 function jUnico(E,t){let n=0;for(const e of E)for(const p of e.partes)if(p[1]===t)n++;return n===1}
+function jCasos(){return (bloco&&Array.isArray(bloco.casos))?bloco.casos:[]}
+function jFundParte(p){const leis=[...new Set((p[1].match(RE_LEI)||[]).map(x=>x.trim()))];return jTokens(p[1]).join(' · ')+(leis.length?' ('+leis.join(', ')+')':'')}
 function jGerar(){
- const E=jEsq(),D=[],idx=J.peca>=0?[J.peca]:E.map((_,i)=>i),T=J.tipo;
+ const E=jEsq(),idx=J.peca>=0?[J.peca]:E.map((_,i)=>i),T=J.tipo,P={ordem:[],fund:[],art:[],req:[],caso:[],peca:[],parte:[]};
  for(const i of idx){const e=E[i];
-  if(T==='mix'||T==='ordem')D.push({t:'ordem',i});
-  if((T==='mix'||T==='peca')&&e.quando)D.push({t:'peca',i});
-  if((T==='mix'||T==='fund')&&jPre(e))D.push({t:'fund',i});
+  P.ordem.push({t:'ordem',i});
+  if(e.quando)P.peca.push({t:'peca',i});
+  if(jPre(e))P.fund.push({t:'fund',i});
   e.partes.forEach((p,k)=>{
-   if((T==='mix'||T==='parte')&&jUnico(E,p[1]))D.push({t:'parte',i,k});
-   if((T==='mix'||T==='art')&&jTokens(p[1]).length)D.push({t:'art',i,k,a:jMist(jTokens(p[1]))[0]});
+   if(jUnico(E,p[1]))P.parte.push({t:'parte',i,k});
+   for(const a of jTokens(p[1]))P.art.push({t:'art',i,k,a});            // TODOS os artigos de TODAS as partes
+   if(!JSEMFUND.test(p[0])&&jTokens(p[1]).length)P.fund.push({t:'fund',i,k}); // fundamentação de cada parte
+   if(/^DIREITO/.test(p[0])&&jUnico(E,p[1]))P.req.push({t:'req',i,k});
   });
  }
- const lim=J.peca>=0?D.length:(T==='mix'?15:12);
- return jMist(D).slice(0,lim);
+ jCasos().forEach((c,n)=>{const i=E.findIndex(e=>e.peca===c.p);if(i>=0&&(J.peca<0||J.peca===i))P.caso.push({t:'caso',i,c:n});});
+ if(T==='mix'){let D=[];for(const k in JCOTA)D=D.concat(jMist(P[k]).slice(0,J.peca>=0?Math.max(JCOTA[k],2):JCOTA[k]));return jMist(D);}
+ const L=P[T]||[];return J.peca>=0?jMist(L):jMist(L).slice(0,T==='caso'?15:(T==='art'?20:12));
 }
 function jOpcoes(certa,pool){const outras=jMist([...new Set(pool.filter(x=>x&&x!==certa))]).slice(0,3);return jMist([certa,...outras])}
 function jogoMenu(){
@@ -329,7 +339,16 @@ function jogoTela(){
    <ol class="vert" id="j-ordem"></ol><div class="jogo-ops">${jMist(e.partes.map((p,k)=>k)).map(k=>`<button class="bt" data-jord="${k}">${esc(e.partes[k][0])}</button>`).join('')}</div>`;}
  else{
   if(d.t==='peca'){corpo=`<p class="jq"><b>Gatilho do enunciado:</b> ${jFmt(e.quando)}</p><p class="jq">Qual é a peça?</p>`;ops=jOpcoes(e.peca,E.map(x=>x.peca));d.certa=e.peca;}
-  if(d.t==='fund'){corpo=`<p class="jq">Peça: <b>${esc(e.peca)}</b>. Além da CF, art. 144, § 4º, e da Lei 12.830/2013, art. 2º, § 1º, qual é a fundamentação do <b>preâmbulo</b>?</p>`;d.certa=jPre(e);ops=jOpcoes(d.certa,E.map(jPre));}
+  if(d.t==='fund'&&d.k===undefined){corpo=`<p class="jq">Peça: <b>${esc(e.peca)}</b>. Além da CF, art. 144, § 4º, e da Lei 12.830/2013, art. 2º, § 1º, qual é a fundamentação do <b>preâmbulo</b>?</p>`;d.certa=jPre(e);ops=jOpcoes(d.certa,E.map(jPre));}
+  if(d.t==='fund'&&d.k!==undefined){const p=e.partes[d.k];
+   corpo=`<p class="jq">Peça: <b>${esc(e.peca)}</b> · parte <span class="rot">${esc(p[0])}</span> — quais <b>artigos</b> fundamentam esta parte?</p>`;
+   d.certa=jFundParte(p);ops=jOpcoes(d.certa,E.flatMap(x=>x.partes.filter(q=>!JSEMFUND.test(q[0])).map(jFundParte)));}
+  if(d.t==='req'){const p=e.partes[d.k],dir=E.flatMap(x=>x.partes).filter(q=>/^DIREITO/.test(q[0])).map(q=>q[1]);
+   corpo=`<p class="jq">Peça: <b>${esc(e.peca)}</b> · requisito <span class="rot">${esc(p[0])}</span> — o que você precisa demonstrar nesta parte do Direito?</p>`;
+   d.certa=p[1];ops=jOpcoes(p[1],dir);}
+  if(d.t==='caso'){const c=jCasos()[d.c];
+   corpo=`<p class="jq"><b>🕵️ Caso de prova:</b></p><p class="jtexto">${jFmt(c.c)}</p><p class="jq">Qual é a peça (ou a medida a representar)?</p>`;
+   d.certa=c.p;d.por=c.por;ops=jOpcoes(c.p,E.map(x=>x.peca));}
   if(d.t==='parte'){const p=e.partes[d.k],mesmo=E.flatMap(x=>x.partes).filter(q=>q[0].split(' —')[0]===p[0].split(' —')[0]).map(q=>q[1]);
    corpo=`<p class="jq">Peça: <b>${esc(e.peca)}</b> · parte <span class="rot">${esc(p[0])}</span> — o que vai aqui?</p>`;d.certa=p[1];
    ops=jOpcoes(p[1],mesmo.length>=4?mesmo:E.flatMap(x=>x.partes.map(q=>q[1])));}
@@ -353,7 +372,7 @@ function jogoAcerto(ok,explica){
 }
 function jogoOpcao(n){const d=J.fila[J.pos];if(J.resp)return;const ok=d.ops[n]===d.certa,E=jEsq(),e=E[d.i];
  document.querySelectorAll('[data-jop]').forEach((b,k)=>{b.disabled=true;if(d.ops[k]===d.certa)b.classList.add('sel-ok');else if(k===n)b.classList.add('sel-no')});
- jogoAcerto(ok,`<div class="com"><div class="corpo"><p class="just"><b>Esqueleto de ${esc(e.peca)}:</b></p><ol class="vert">${e.partes.map(p=>`<li><span class="rot">${esc(p[0])}</span>${jFmt(p[1])}</li>`).join('')}</ol></div></div>`);}
+ jogoAcerto(ok,(d.por?`<div class="com"><div class="corpo"><p class="just"><b>Por quê:</b> ${jFmt(d.por)}</p></div></div>`:'')+`<div class="com"><div class="corpo"><p class="just"><b>Esqueleto de ${esc(e.peca)}:</b></p><ol class="vert">${e.partes.map(p=>`<li><span class="rot">${esc(p[0])}</span>${jFmt(p[1])}</li>`).join('')}</ol></div></div>`);}
 function jogoOrdem(k,btn){const d=J.fila[J.pos],e=jEsq()[d.i];if(J.resp)return;
  if(k===J.ordemFeita.length){J.ordemFeita.push(k);btn.remove();
   $('j-ordem').insertAdjacentHTML('beforeend',`<li><span class="rot">${esc(e.partes[k][0])}</span>${jFmt(e.partes[k][1])}</li>`);
