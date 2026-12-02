@@ -2,9 +2,15 @@
 
 > Estado, tarefas e o que ficou rodando. Atualizado a cada ~15 min de trabalho e no fechamento.
 
-**Última atualização:** 02/12/2026, 09h53.
+**Última atualização:** 02/12/2026, 10h14.
 
 ## Estado
+
+- 🆕 **02/12/2026, 10h14 — Bloco 9: +38 Certo/Errado de Hediondos (Lei 8.072/1990, 14), Prisão Temporária (Lei
+  7.960/1989, 12) e Lei 9.807/1999 (proteção e réu colaborador, 12)** — pedido do titular. Conferidor 38 OK no texto
+  oficial; destaques: homicídio qualificado inteiro hediondo (Lei 15.159/2025), domínio social estruturado hediondo,
+  temporária 24 h para decidir / soltura automática / dia do cumprimento conta, colaborador preso em dependência separada.
+  Bloco 9: 136 itens; Revisão: 11 blocos / 736.
 
 - 🆕 **02/12/2026, 09h53 — Jogo das Peças reforçado** (pedido do titular: mais ênfase em montar a peça, fundamentação e
   completar artigo; foco nos requisitos do Direito; descobrir a peça por casos de prova). 8 modos: + 🧩 Requisitos do
