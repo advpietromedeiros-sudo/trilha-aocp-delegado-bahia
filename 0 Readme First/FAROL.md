@@ -2,9 +2,16 @@
 
 > Estado, tarefas e o que ficou rodando. Atualizado a cada ~15 min de trabalho e no fechamento.
 
-**Última atualização:** 01/12/2026, 17h55.
+**Última atualização:** 01/12/2026, 21h35.
 
 ## Estado
+
+- 🆕 **01/12/2026, 21h35 — Revisão Dirigida: Blocos 10 e 11 com REVISÃO ESPAÇADA + BACKUP para o tablet** (pedidos do
+  titular). Bloco 10 (53): penas, qualificadoras e causas de aumento dos principais crimes do edital (CP e leis
+  especiais), cada pena tirada da linha VIGENTE do texto oficial. Bloco 11 (33 + cartão de "fórmulas"): fundamentação de
+  cada peça (artigos na ordem: legitimidade → requisitos → risco → cabimento → limites). Botões "Repetir em 2…7"
+  reinserem a assertiva N posições adiante, sem gabarito; fila salva por bloco. Cartão "💾 Backup" na tela inicial:
+  exporta respostas, filas e grifos (arquivo .json ou código para copiar) e importa no outro aparelho. Total: 11 / 658.
 
 - 🆕 **01/12/2026, 17h55 — Bloco 9: "🦴 Esqueletos por peça" (19 peças, 153 partes)** — pedido do titular: ver o esqueleto
   de cada peça na vertical, com os artigos. Preventiva, conversão do flagrante, temporária, busca, interceptação, quebra

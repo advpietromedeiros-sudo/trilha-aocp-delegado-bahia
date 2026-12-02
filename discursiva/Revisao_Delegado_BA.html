@@ -69,6 +69,12 @@ details.esq .quando{margin:6px 0 8px;font-size:.92em;color:#4a5a70;text-align:ju
 ol.vert{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px solid var(--azul2)}
 ol.vert li{position:relative;margin:0 0 10px;padding-left:10px;text-align:justify}
 ol.vert li::before{content:"";position:absolute;left:-21px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--azul2)}
+.repetir{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px;padding:10px 12px;border:1px dashed #c6d0df;border-radius:12px;background:#f8fafc}
+.repetir.errou{border-color:#b71c1c;background:#fff5f5}
+.repetir .bt{min-width:44px;padding:8px 12px}
+.repetir small{flex-basis:100%;color:#4a5a70}
+.backup textarea{width:100%;min-height:90px;font:12px/1.4 ui-monospace,monospace;border:1px solid #c6d0df;border-radius:10px;padding:8px;box-sizing:border-box}
+.backup .bt-lin{flex-wrap:wrap}
 ol.vert .rot{display:block;font-weight:800;font-size:.85em;letter-spacing:.02em;color:var(--azul2)}
 .tag{display:inline-block;background:#eef2f8;border:1px solid #dbe3ee;border-radius:999px;padding:3px 10px;font-size:.78em;color:#42546e;font-weight:600}
 .tag.ba{background:#eaf3ff;border-color:#bcd9ff;color:#13406b}
@@ -171,11 +177,54 @@ function home(){
     </div>
     <p class="dica">Dica: aperte <kbd>G</kbd> a qualquer momento para abrir a paleta e grifar. Seu progresso e os grifos ficam salvos neste navegador.</p>
    </div>
-   <div class="card"><h2>Blocos de estudo</h2><div class="blocos">${cards}</div></div>`;
+   <div class="card"><h2>Blocos de estudo</h2><div class="blocos">${cards}</div></div>
+   <div class="card backup"><h2>💾 Backup — levar o progresso para o tablet</h2>
+    <p class="dica"><b>Exportar</b> salva respostas, filas de repetição e grifos num arquivo (e no código abaixo). No tablet, abra esta mesma página e use <b>Importar</b> com o arquivo ou colando o código.</p>
+    <div class="bt-lin"><button class="bt pri" data-backup="exportar">⬇️ Exportar progresso</button>
+      <button class="bt" data-backup="copiar">📋 Copiar código</button>
+      <label class="bt">📂 Importar arquivo<input type="file" id="bk-arq" accept=".json,application/json" hidden></label>
+      <button class="bt" data-backup="colar">📥 Importar código colado</button></div>
+    <textarea id="bk-txt" placeholder="O código do backup aparece aqui ao exportar — ou cole aqui o código vindo do outro aparelho."></textarea>
+    <p class="dica" id="bk-msg"></p></div>`;
+ const arq=$('bk-arq'); if(arq)arq.addEventListener('change',()=>{const f=arq.files&&arq.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{if(confirm('Importar SUBSTITUI o progresso deste aparelho pelo do backup. Continuar?'))importarTexto(String(r.result||''));arq.value='';};r.readAsText(f);});
 }
-function abrir(bi){ bloco=BLOCOS[bi];ordem=bloco.itens.map((_,i)=>i);
-  pos=ordem.findIndex(i=>!st.resp[bloco.id+':'+i]); if(pos<0)pos=0; // retoma na 1ª ainda não respondida
+/* 01/12/2026 — BACKUP: exporta/importa tudo o que esta página guarda no navegador (progresso "revdelba:*" e grifos
+   "grifos:*"). O arquivo é JSON {app:"revdelba-backup", v:1, em, dados:{chave:valor}}. Importar SUBSTITUI essas chaves. */
+function chavesBackup(){ const ks=[]; try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^(revdelba|grifos:)/.test(k))ks.push(k)}}catch(e){} return ks; }
+function gerarBackup(){ salvar(); const dados={}; for(const k of chavesBackup()){try{dados[k]=localStorage.getItem(k)}catch(e){}}
+  return JSON.stringify({app:'revdelba-backup',v:1,em:new Date().toISOString(),dados}); }
+function msgBk(t){const m=$('bk-msg');if(m)m.innerHTML=t;}
+function importarTexto(txt){ let o; try{o=JSON.parse(String(txt).trim())}catch(e){msgBk('❌ Código inválido: não é um backup desta página.');return false}
+  if(!o||o.app!=='revdelba-backup'||!o.dados||typeof o.dados!=='object'){msgBk('❌ Este arquivo não é um backup da Revisão Dirigida.');return false}
+  const ks=Object.keys(o.dados).filter(k=>/^(revdelba|grifos:)/.test(k));
+  try{ for(const k of chavesBackup())localStorage.removeItem(k); for(const k of ks)localStorage.setItem(k,String(o.dados[k])); }
+  catch(e){msgBk('❌ O navegador não deixou gravar (armazenamento cheio ou bloqueado).');return false}
+  st={resp:{}};try{st=Object.assign(st,JSON.parse(localStorage.getItem(CHAVE)||'{}'))}catch(e){}
+  home(); msgBk(`✅ Backup importado (${ks.length} registro(s), de ${esc(String(o.em||'').slice(0,10))}). Recarregue a página para ver os grifos.`); return true; }
+function backup(acao){
+ const t=$('bk-txt');
+ if(acao==='exportar'){ const s=gerarBackup(); if(t)t.value=s;
+   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'application/json'}));
+     a.download='revisao-delegado-ba-backup-'+new Date().toISOString().slice(0,10)+'.json';document.body.appendChild(a);a.click();a.remove();}catch(e){}
+   msgBk('✅ Arquivo baixado. Se o download não abrir (alguns tablets), use <b>Copiar código</b> e cole no outro aparelho.'); }
+ else if(acao==='copiar'){ const s=(t&&t.value)||gerarBackup(); if(t)t.value=s;
+   const ok=()=>msgBk('📋 Código copiado. No tablet, cole na caixa e toque em <b>Importar código colado</b>.');
+   try{navigator.clipboard.writeText(s).then(ok,()=>{t&&t.select();msgBk('Selecione o texto da caixa e copie.')})}catch(e){t&&t.select();msgBk('Selecione o texto da caixa e copie.')} }
+ else if(acao==='colar'){ if(!t||!t.value.trim()){msgBk('Cole o código na caixa primeiro.');return}
+   if(confirm('Importar SUBSTITUI o progresso deste aparelho pelo do backup. Continuar?'))importarTexto(t.value); }
+}
+/* 01/12/2026 — REVISÃO ESPAÇADA (blocos com espacada:true): depois de responder, "Repetir em 2…7" reinsere a
+   assertiva N posições adiante; a repetição volta SEM o gabarito, para responder de novo. Fila salva por bloco. */
+let rep=[];
+function salvarFila(){ if(!bloco||!bloco.espacada)return; st.filas=st.filas||{}; st.filas[bloco.id]={ordem,rep,pos}; salvar(); }
+function abrir(bi){ bloco=BLOCOS[bi];ordem=bloco.itens.map((_,i)=>i);rep=ordem.map(()=>false);
+  const f=bloco.espacada&&st.filas&&st.filas[bloco.id];
+  if(f&&Array.isArray(f.ordem)&&f.ordem.length>=bloco.itens.length&&f.ordem.every(i=>i>=0&&i<bloco.itens.length)){
+    ordem=f.ordem.slice();rep=(f.rep||[]).slice();while(rep.length<ordem.length)rep.push(false);pos=Math.min(f.pos||0,ordem.length-1);
+  } else { pos=ordem.findIndex(i=>!st.resp[bloco.id+':'+i]); if(pos<0)pos=0; } // retoma na 1ª ainda não respondida
   telaItem(); }
+function repetirEm(n){ const alvo=Math.min(pos+n,ordem.length); ordem.splice(alvo,0,ordem[pos]); rep.splice(alvo,0,true);
+  salvarFila(); const v=$('rep-msg'); if(v)v.textContent=`🔁 Vai voltar daqui a ${n} assertivas.`; }
 function telaItem(){
  respondeu=false;
  const it=bloco.itens[ordem[pos]], key=bloco.id+':'+ordem[pos], prev=st.resp[key];
@@ -188,8 +237,9 @@ function telaItem(){
    <p class="assert">${esc(it.a)}</p>
    <p class="dica">Decida pela <b>letra da lei</b> e confira no espelho.</p>
    <div class="ce"><button class="bt c" data-ce="C">✔️ Certo</button><button class="bt e" data-ce="E">✖️ Errado</button></div>
+   ${rep[pos]?'<p class="dica"><b>🔁 Repetição</b> — responda de novo, sem olhar o comentário.</p>':''}
    <div id="pos"></div></div>`;
- if(prev)mostrar(prev.marcou);
+ if(prev&&!rep[pos])mostrar(prev.marcou);
 }
 /* 01/12/2026 — blocos com "metodo" (lista de {t, l[]}) mostram o cartão do método no topo; aberto até a 1ª resposta */
 function metodoHTML(aberto){
@@ -218,9 +268,10 @@ function comentarioHTML(it){
 function mostrar(marcou){
  respondeu=true;
  const it=bloco.itens[ordem[pos]], ok=marcou===it.g, key=bloco.id+':'+ordem[pos], last=pos>=ordem.length-1;
- st.resp[key]={marcou,ok};salvar();
+ st.resp[key]={marcou,ok};salvar();salvarFila();
  $('pos').innerHTML=`<div class="fb ${ok?'ok':'no'}">${ok?'✔️ Você acertou!':'✖️ Não foi dessa vez.'} <span style="font-weight:600">Gabarito: ${it.g==='C'?'CERTO':'ERRADO'}.</span></div>
    ${comentarioHTML(it)}
+   ${bloco.espacada?`<div class="repetir${ok?'':' errou'}"><span>🔁 Repetir em:</span>${[2,3,4,5,6,7].map(n=>`<button class="bt" data-rep="${n}">${n}</button>`).join('')}<small id="rep-msg">${ok?'Opcional: reforce mesmo acertando.':'Errou? Escolha quando revê-la.'}</small></div>`:''}
    <div class="bt-lin"><button class="bt" data-nav="-1" ${pos===0?'disabled':''}>← Anterior</button>
      <button class="bt pri" data-nav="1" ${last?'disabled':''}>Próxima →</button>
      ${last?'<button class="bt" data-home="1">✓ Terminar bloco</button>':''}</div>`;
@@ -234,7 +285,10 @@ document.addEventListener('click',e=>{
  const h=e.target.closest('[data-home]');if(h){home();scrollTo(0,0);return}
  const b=e.target.closest('[data-bloco]');if(b){abrir(+b.dataset.bloco);scrollTo(0,0);return}
  const ce=e.target.closest('[data-ce]');if(ce&&!respondeu){mostrar(ce.dataset.ce);return}
- const nv=e.target.closest('[data-nav]');if(nv){pos+=+nv.dataset.nav;if(pos<0)pos=0;if(pos>=ordem.length)pos=ordem.length-1;telaItem();scrollTo(0,0);return}
+ const rp=e.target.closest('[data-rep]');if(rp&&!rp.disabled){repetirEm(+rp.dataset.rep);document.querySelectorAll('[data-rep]').forEach(b=>b.disabled=true);rp.classList.add('pri');
+   const nx=document.querySelector('[data-nav="1"]');if(nx)nx.disabled=false;return}
+ const nv=e.target.closest('[data-nav]');if(nv){pos+=+nv.dataset.nav;if(pos<0)pos=0;if(pos>=ordem.length)pos=ordem.length-1;salvarFila();telaItem();scrollTo(0,0);return}
+ const ex=e.target.closest('[data-backup]');if(ex){backup(ex.dataset.backup);return}
 });
 /* Enter avança para a próxima depois de responder; ← / → navegam */
 document.addEventListener('keydown',e=>{
