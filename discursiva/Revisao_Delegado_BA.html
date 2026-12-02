@@ -78,8 +78,19 @@ ol.vert li::before{content:"";position:absolute;left:-21px;top:5px;width:11px;he
 .jogo .lacuna{display:inline-block;min-width:60px;border-bottom:3px solid #b71c1c;color:#b71c1c;font-weight:800}
 .jogo-ops{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .jogo-ops.lista{flex-direction:column}
-.jogo-ops.lista .bt{justify-content:flex-start;text-align:left;white-space:normal}
+/* 02/12/2026 — o .bt é flex: com destaques (<span>/<b>) cada pedaço virava coluna. Na lista, a opção é bloco de texto corrido. */
+.jogo-ops.lista .bt{display:block;width:100%;box-sizing:border-box;text-align:left;white-space:normal;line-height:1.5;padding:12px 14px}
+.jogo-ops.lista .bt .jop-letra{display:inline-block;min-width:26px;font-weight:800;color:var(--azul2)}
+.jogo-ops .bt[data-jord]{white-space:normal;text-align:left}
 .jogo .rot{font-weight:800;color:var(--azul2)}
+.jogo .jtopo{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.jogo .jtopo .bt{padding:8px 14px;white-space:nowrap}
+.jogo ol.vert li,.jogo .jtexto,.jogo .jq{text-align:left;hyphens:auto}
+.jogo .jtexto b,.jogo-ops b{color:var(--tinta)}
+.jogo-ops .bt:disabled{opacity:.55}
+.jogo-ops .bt.sel-ok,.jogo-ops .bt.sel-ok:disabled{opacity:1;background:#e8f5e9;border:2px solid #2e7d32;color:#1b5e20}
+.jogo-ops .bt.sel-no,.jogo-ops .bt.sel-no:disabled{opacity:1;background:#ffebee;border:2px solid #b71c1c;color:#b71c1c}
+.jogo .com .corpo{padding:10px 12px}
 .repetir{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 4px;padding:10px 12px;border:1px dashed #c6d0df;border-radius:12px;background:#f8fafc}
 .repetir.errou{border-color:#b71c1c;background:#fff5f5}
 .repetir .bt{min-width:44px;padding:8px 12px}
@@ -261,7 +272,7 @@ function metodoHTML(aberto){
    (esqs.length?`<details class="metodo esqueletos"><summary>🦴 Esqueletos por peça (${esqs.length}) — de cima para baixo, com os artigos</summary>`+
      `<div class="jogo-chamada"><button class="bt pri" data-jogo="abrir">🎮 Jogo das Peças — decorar estrutura, texto e artigos</button>`+
      `<small>Monte a peça na ordem, ache a peça pelo gatilho, escolha a fundamentação, o texto de cada parte e o artigo que falta. Errou? O desafio volta 3 rodadas depois.</small></div>`+
-     esqs.map((e,i)=>`<details class="esq"><summary>${i+1}. ${esc(e.peca)}</summary><p class="quando"><b>Quando usar:</b> ${realcar(esc(e.quando))}</p>`+
+     esqs.map((e,i)=>`<details class="esq"><summary>${i+1}. ${esc(e.peca)}</summary><p class="quando"><b>Quando usar:</b> ${jFmt(e.quando)}</p>`+
        `<ol class="vert">${e.partes.map(p=>`<li><span class="rot">${esc(p[0])}</span>${realcar(esc(p[1]))}</li>`).join('')}</ol></details>`).join('')+'</details>':'');
 }
 /* ===== 02/12/2026 — JOGO DAS PEÇAS (pedido do titular: "crie um jogo com o intuito de eu decorar toda a estrutura das
@@ -272,7 +283,9 @@ function metodoHTML(aberto){
 const J={fila:[],pos:0,pts:0,seq:0,melhorSeq:0,acertos:0,erros:0,tipo:'mix',peca:-1,resp:false,ordemFeita:[],ordemErros:0};
 const JOGO_CHAVE='revdelba:jogo';
 const JNOME={mix:'🎲 Rodada mista',ordem:'🧱 Monte a peça',peca:'🎯 Qual é a peça?',fund:'⚖️ Fundamentação',parte:'📝 O que vai nesta parte?',art:'🔎 Complete o artigo'};
-const RE_ART=/\barts?\.\s?\d+(?:-[A-Z])?º?(?:,\s?§§?\s?\d+º?(?:-[A-Z])?)?(?:,\s?[IVX]+\b)?/g;
+const RE_ART=/\barts?\.\s?\d+(?:-[A-Z])?º?(?:-[A-Z])?(?:,\s?§§?\s?\d+º?(?:-[A-Z])?)?(?:,\s?[IVX]+\b)?/g;
+const RE_LEI=/\b(?:Lei|LC|Lei Complementar)\s(?:nº\s)?\d{1,2}\.\d{3}(?:\/\d{4})?|\b(?:CPP|CF|CTB|ECA|LMP|CTN|CP)\b/g;
+function jFmt(t){return esc(t).replace(RE_ART,m=>'<b>'+m+'</b>').replace(RE_LEI,m=>'<b>'+m+'</b>')}
 function jEsq(){return (bloco&&Array.isArray(bloco.esqueletos))?bloco.esqueletos:[]}
 function jMist(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function jTokens(t){return [...new Set((String(t).match(RE_ART)||[]).map(s=>s.trim()))]}
@@ -296,7 +309,7 @@ function jOpcoes(certa,pool){const outras=jMist([...new Set(pool.filter(x=>x&&x!
 function jogoMenu(){
  const E=jEsq(); let rec={};try{rec=JSON.parse(localStorage.getItem(JOGO_CHAVE)||'{}')}catch(e){}
  $('tela').innerHTML=`<div class="card jogo">
-  <div class="topo"><button class="bt" data-jogo="voltar">← Voltar ao bloco</button><span class="passo">🏆 Recorde: <b>${rec.pts||0}</b> pts · maior sequência <b>${rec.seq||0}</b></span></div>
+  <div class="topo jtopo"><button class="bt" data-jogo="voltar">← Bloco 9</button><span class="passo">🏆 Recorde: <b>${rec.pts||0}</b> pts · maior sequência <b>${rec.seq||0}</b></span></div>
   <h2>🎮 Jogo das Peças</h2>
   <p class="dica">Decore a <b>estrutura</b>, o <b>texto</b> e os <b>artigos</b> de cada peça. Errou? O desafio <b>volta 3 rodadas depois</b>, até você acertar.</p>
   <div class="jogo-modos">${Object.keys(JNOME).map(k=>`<button class="bt${J.tipo===k?' pri':''}" data-jtipo="${k}">${JNOME[k]}</button>`).join('')}</div>
@@ -315,17 +328,17 @@ function jogoTela(){
   corpo=`<p class="jq">Monte a peça <b>${esc(e.peca)}</b> de cima para baixo: toque nas partes na ordem certa.</p>
    <ol class="vert" id="j-ordem"></ol><div class="jogo-ops">${jMist(e.partes.map((p,k)=>k)).map(k=>`<button class="bt" data-jord="${k}">${esc(e.partes[k][0])}</button>`).join('')}</div>`;}
  else{
-  if(d.t==='peca'){corpo=`<p class="jq"><b>Gatilho do enunciado:</b> ${realcar(esc(e.quando))}</p><p class="jq">Qual é a peça?</p>`;ops=jOpcoes(e.peca,E.map(x=>x.peca));d.certa=e.peca;}
+  if(d.t==='peca'){corpo=`<p class="jq"><b>Gatilho do enunciado:</b> ${jFmt(e.quando)}</p><p class="jq">Qual é a peça?</p>`;ops=jOpcoes(e.peca,E.map(x=>x.peca));d.certa=e.peca;}
   if(d.t==='fund'){corpo=`<p class="jq">Peça: <b>${esc(e.peca)}</b>. Além da CF, art. 144, § 4º, e da Lei 12.830/2013, art. 2º, § 1º, qual é a fundamentação do <b>preâmbulo</b>?</p>`;d.certa=jPre(e);ops=jOpcoes(d.certa,E.map(jPre));}
   if(d.t==='parte'){const p=e.partes[d.k],mesmo=E.flatMap(x=>x.partes).filter(q=>q[0].split(' —')[0]===p[0].split(' —')[0]).map(q=>q[1]);
    corpo=`<p class="jq">Peça: <b>${esc(e.peca)}</b> · parte <span class="rot">${esc(p[0])}</span> — o que vai aqui?</p>`;d.certa=p[1];
    ops=jOpcoes(p[1],mesmo.length>=4?mesmo:E.flatMap(x=>x.partes.map(q=>q[1])));}
   if(d.t==='art'){const p=e.partes[d.k];const pool=E.flatMap(x=>x.partes.flatMap(q=>jTokens(q[1])));
-   corpo=`<p class="jq">Peça: <b>${esc(e.peca)}</b> · parte <span class="rot">${esc(p[0])}</span> — complete o artigo:</p><p class="jtexto">${esc(p[1]).split(esc(d.a)).join('<span class="lacuna">_____</span>')}</p>`;d.certa=d.a;ops=jOpcoes(d.a,pool);}
+   corpo=`<p class="jq">Peça: <b>${esc(e.peca)}</b> · parte <span class="rot">${esc(p[0])}</span> — complete o artigo:</p><p class="jtexto">${p[1].split(d.a).map(jFmt).join('<span class="lacuna">_____</span>')}</p>`;d.certa=d.a;ops=jOpcoes(d.a,pool);}
   d.ops=ops;
-  corpo+=`<div class="jogo-ops lista">${ops.map((o,n)=>`<button class="bt" data-jop="${n}">${realcar(esc(o))}</button>`).join('')}</div>`;}
+  corpo+=`<div class="jogo-ops lista">${ops.map((o,n)=>`<button class="bt" data-jop="${n}"><span class="jop-letra">${'ABCD'[n]})</span> ${jFmt(o)}</button>`).join('')}</div>`;}
  $('tela').innerHTML=`<div class="card jogo">
-  <div class="topo"><button class="bt" data-jogo="menu">← Menu do jogo</button><span class="passo">Desafio <b>${J.pos+1}</b>/${J.fila.length} · ⭐ <b>${J.pts}</b> pts · 🔥 ${J.seq}</span></div>
+  <div class="topo jtopo"><button class="bt" data-jogo="menu" aria-label="Voltar ao menu do jogo">← Menu</button><span class="passo">Desafio <b>${J.pos+1}</b>/${J.fila.length} · ⭐ <b>${J.pts}</b> · 🔥 ${J.seq}</span></div>
   <div class="tags"><span class="tag">${JNOME[d.t]}</span>${J.fila.slice(0,J.pos).some(x=>x===d)?'<span class="tag novo">🔁 repetição</span>':''}</div>
   ${corpo}<div id="j-fb"></div></div>`;
 }
@@ -340,10 +353,10 @@ function jogoAcerto(ok,explica){
 }
 function jogoOpcao(n){const d=J.fila[J.pos];if(J.resp)return;const ok=d.ops[n]===d.certa,E=jEsq(),e=E[d.i];
  document.querySelectorAll('[data-jop]').forEach((b,k)=>{b.disabled=true;if(d.ops[k]===d.certa)b.classList.add('sel-ok');else if(k===n)b.classList.add('sel-no')});
- jogoAcerto(ok,`<div class="com"><div class="corpo"><p class="just"><b>Esqueleto de ${esc(e.peca)}:</b></p><ol class="vert">${e.partes.map(p=>`<li><span class="rot">${esc(p[0])}</span>${realcar(esc(p[1]))}</li>`).join('')}</ol></div></div>`);}
+ jogoAcerto(ok,`<div class="com"><div class="corpo"><p class="just"><b>Esqueleto de ${esc(e.peca)}:</b></p><ol class="vert">${e.partes.map(p=>`<li><span class="rot">${esc(p[0])}</span>${jFmt(p[1])}</li>`).join('')}</ol></div></div>`);}
 function jogoOrdem(k,btn){const d=J.fila[J.pos],e=jEsq()[d.i];if(J.resp)return;
- if(k===J.ordemFeita.length){J.ordemFeita.push(k);btn.disabled=true;btn.classList.add('sel-ok');
-  $('j-ordem').insertAdjacentHTML('beforeend',`<li><span class="rot">${esc(e.partes[k][0])}</span>${realcar(esc(e.partes[k][1]))}</li>`);
+ if(k===J.ordemFeita.length){J.ordemFeita.push(k);btn.remove();
+  $('j-ordem').insertAdjacentHTML('beforeend',`<li><span class="rot">${esc(e.partes[k][0])}</span>${jFmt(e.partes[k][1])}</li>`);
   if(J.ordemFeita.length===e.partes.length)jogoAcerto(J.ordemErros===0,J.ordemErros?`<p class="dica">Você errou a ordem ${J.ordemErros} vez(es) — refaça mais adiante.</p>`:'');}
  else{J.ordemErros++;btn.classList.add('sel-no');setTimeout(()=>btn.classList.remove('sel-no'),600);}}
 function jogoFim(){
