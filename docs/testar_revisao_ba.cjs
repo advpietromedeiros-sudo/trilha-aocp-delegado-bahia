@@ -96,7 +96,8 @@ w.localStorage.setItem("grifos:v1:/teste", "[1]");
 const bk = w.gerarBackup(), qtd = Object.keys(JSON.parse(w.localStorage.getItem("revdelba:v1")).resp).length;
 w.localStorage.clear(); w.st = { resp: {} };
 const voltou = w.importarTexto(bk), depois = JSON.parse(w.localStorage.getItem("revdelba:v1") || "{}");
-prova("o backup volta inteiro: respostas, filas e grifos", voltou && Object.keys(depois.resp || {}).length === qtd && qtd >= 3 && !!(depois.filas || {}).b10 && w.localStorage.getItem("grifos:v1:/teste") === "[1]", `${qtd} → ${Object.keys(depois.resp || {}).length}`);
+prova("o backup volta inteiro: respostas, filas e grifos", voltou && Object.keys(depois.resp || {}).length === qtd && qtd >= 3 && !!(depois.filas || {}).b10 && w.localStorage.getItem("grifos:v1:" + decodeURIComponent(w.location.pathname || "/")) === "[1]", `${qtd} → ${Object.keys(depois.resp || {}).length}`);
+// 03/12/2026: o backup de outro aparelho traz os grifos com o caminho de lá; a importação os traz para o endereço atual.
 prova("importar um código inválido é recusado sem apagar nada", w.importarTexto("{\"app\":\"outro\"}") === false && !!w.localStorage.getItem("revdelba:v1"));
 
 // 02/12/2026 — JOGO DAS PEÇAS (botão em "Esqueletos por peça")

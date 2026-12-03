@@ -158,9 +158,17 @@ kbd{background:#fff;color:var(--azul);border-radius:5px;padding:0 6px;font:600 .
 <footer id="rodape"></footer>
 
 <script src="revisao_delegado_ba_dados.js"></script>
+<script src="revisao_backup_inicial.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* 03/12/2026: os grifos são salvos por endereço da página ("grifos:v1:<caminho>"); um backup feito em outro aparelho
+   traz o caminho de lá. Ao importar, a chave de grifos é trazida para o endereço ATUAL, senão os grifos não aparecem. */
+function chaveLocal(k){ return /^grifos:v1:/.test(k) ? 'grifos:v1:'+decodeURIComponent(location.pathname||'/') : k; }
+/* 1º acesso num aparelho sem progresso (ex.: tablet pelo GitHub Pages): carrega o backup inicial, se houver. */
+(function(){ try{ const o=window.REV_BACKUP_INICIAL; if(!o||o.app!=='revdelba-backup'||localStorage.getItem('revdelba:v1'))return;
+  for(const k of Object.keys(o.dados||{})) if(/^(revdelba|grifos:)/.test(k)) localStorage.setItem(chaveLocal(k),String(o.dados[k]));
+}catch(e){} })();
 const CHAVE='revdelba:v1';
 let st={resp:{}};try{st=Object.assign(st,JSON.parse(localStorage.getItem(CHAVE)||'{}'))}catch(e){}
 const salvar=()=>{try{localStorage.setItem(CHAVE,JSON.stringify(st))}catch(e){}};
@@ -230,7 +238,7 @@ function msgBk(t){const m=$('bk-msg');if(m)m.innerHTML=t;}
 function importarTexto(txt){ let o; try{o=JSON.parse(String(txt).trim())}catch(e){msgBk('❌ Código inválido: não é um backup desta página.');return false}
   if(!o||o.app!=='revdelba-backup'||!o.dados||typeof o.dados!=='object'){msgBk('❌ Este arquivo não é um backup da Revisão Dirigida.');return false}
   const ks=Object.keys(o.dados).filter(k=>/^(revdelba|grifos:)/.test(k));
-  try{ for(const k of chavesBackup())localStorage.removeItem(k); for(const k of ks)localStorage.setItem(k,String(o.dados[k])); }
+  try{ for(const k of chavesBackup())localStorage.removeItem(k); for(const k of ks)localStorage.setItem(chaveLocal(k),String(o.dados[k])); }
   catch(e){msgBk('❌ O navegador não deixou gravar (armazenamento cheio ou bloqueado).');return false}
   st={resp:{}};try{st=Object.assign(st,JSON.parse(localStorage.getItem(CHAVE)||'{}'))}catch(e){}
   home(); msgBk(`✅ Backup importado (${ks.length} registro(s), de ${esc(String(o.em||'').slice(0,10))}). Recarregue a página para ver os grifos.`); return true; }
