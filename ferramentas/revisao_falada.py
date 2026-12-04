@@ -199,6 +199,16 @@ E o que isso muda para você, delegado? Na representação, descreva os fatos co
 ]),
 ]
 
+# 04/12/2026: disciplinas das ondas seguintes ficam em ferramentas/revisao_falada/*.json (mesmo formato), em ordem.
+for arq in sorted((RAIZ / "ferramentas" / "revisao_falada").glob("*.json")):
+    for disc in json.loads(arq.read_text(encoding="utf-8")):
+        assert {"id", "nome", "icone", "itens"} <= set(disc), arq
+        for it in disc["itens"]:
+            assert {"id", "titulo", "pergunta", "resposta", "fundamentos", "fala"} <= set(it), (arq, it.get("id"))
+        D.append(disc)
+ids = [it["id"] for d in D for it in d["itens"]]
+assert len(ids) == len(set(ids)), "id repetido na Revisão Falada"
+
 dados = {"versao": "2026-12-04", "disciplinas": []}
 falas = []
 for disc in D:
