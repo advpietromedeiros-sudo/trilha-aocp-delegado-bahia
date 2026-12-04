@@ -144,6 +144,12 @@ footer{max-width:860px;margin:6px auto 44px;padding:0 20px;color:#73819a;font-si
 .ghint{display:inline-flex;align-items:center;gap:6px;background:#ffffff22;border:1px solid #ffffff44;border-radius:999px;padding:3px 10px;font-size:.8em;margin-top:10px}
 kbd{background:#fff;color:var(--azul);border-radius:5px;padding:0 6px;font:600 .85em/1.5 system-ui;border:1px solid #cdd8e8}
 @media(max-width:600px){.ce{flex-direction:column}.card{padding:16px}.wrap{padding:0 14px}main{padding:14px}}
+.falada-card{border:2px solid #6b3fd9}
+.falada-audio{margin:14px 0;padding:12px;border-radius:14px;background:rgba(107,63,217,.07)}
+.falada-audio audio{width:100%;margin-bottom:8px}
+.falada-resp summary{list-style:none;display:inline-block;margin:6px 0 10px;cursor:pointer}
+.falada-resp summary::-webkit-details-marker{display:none}
+.falada-resp .com p{text-align:justify}
 </style>
 </head>
 <body>
@@ -159,6 +165,7 @@ kbd{background:#fff;color:var(--azul);border-radius:5px;padding:0 6px;font:600 .
 
 <script src="revisao_delegado_ba_dados.js"></script>
 <script src="revisao_backup_inicial.js"></script>
+<script src="revisao_falada_dados.js"></script>
 <script>
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -218,6 +225,9 @@ function home(){
    <div class="card erradas-card"><h2>🔁 Refazer as que errei</h2>
     <p class="dica">${nErrT?`Você tem <b>${nErrT}</b> assertiva(s) cuja última resposta foi errada, em todos os blocos. Refaça até zerar: ao acertar, ela sai da lista.`:'Nenhuma assertiva errada no momento. Quando errar, ela aparece aqui para refazer.'}</p>
     ${nErrT?`<div class="bt-lin"><button class="bt pri" data-erradas="all">🔁 Refazer as ${nErrT} que errei</button></div>`:''}</div>
+   ${window.REV_FALADA?`<div class="card falada-card"><h2>🎧 Revisão Falada</h2>
+    <p class="dica">Questões <b>subjetivas</b> por disciplina, com <b>resposta comentada</b> e <b>áudio de aula</b> (voz natural): legislação da Bahia, núcleo duro do Delegado e atualidades. Ótimo para ouvir no trânsito ou antes de dormir.</p>
+    <div class="bt-lin"><button class="bt pri" data-falada="home">🎧 Abrir a Revisão Falada</button></div></div>`:''}
    <div class="card"><h2>Blocos de estudo</h2><div class="blocos">${cards}</div></div>
    <div class="card backup"><h2>💾 Backup — levar o progresso para o tablet</h2>
     <p class="dica"><b>Exportar</b> salva respostas, filas de repetição e grifos num arquivo (e no código abaixo). No tablet, abra esta mesma página e use <b>Importar</b> com o arquivo ou colando o código.</p>
@@ -467,7 +477,51 @@ function mostrar(marcou){
  // ao responder, rola a tela até o início da correção
  const fb=$('pos').querySelector('.fb'); if(fb)fb.scrollIntoView({behavior:'smooth',block:'start'});
 }
+/* ---------- 🎧 Revisão Falada (04/12/2026, pedido do titular): questões subjetivas por disciplina, resposta
+   comentada e áudio de aula em voz neural. Dados: revisao_falada_dados.js (gerado por ferramentas/revisao_falada.py).
+   O que já foi ouvido fica em localStorage "revdelba:falada" (entra no backup, que copia tudo com prefixo revdelba). */
+const FALADA_CHAVE='revdelba:falada';
+let falOuv={};try{falOuv=JSON.parse(localStorage.getItem(FALADA_CHAVE)||'{}')}catch(e){}
+function falSalvar(){try{localStorage.setItem(FALADA_CHAVE,JSON.stringify(falOuv))}catch(e){}}
+function falTodos(){const R=window.REV_FALADA;return R?R.disciplinas.flatMap(d=>d.itens.map(it=>({d,it}))):[]}
+function faladaHome(){
+ const R=window.REV_FALADA; if(!R){home();return}
+ const cards=R.disciplinas.map(d=>{const n=d.itens.length,o=d.itens.filter(it=>falOuv[it.id]).length;
+   return `<button class="bloco" data-falada-disc="${esc(d.id)}"><div class="tt">${d.icone} ${esc(d.nome)}</div>
+     <div class="meta">${n} questões subjetivas com áudio</div><div class="prog"><i style="width:${Math.round(100*o/n)}%"></i></div>
+     <span class="selo ${o===n?'feito':'pend'}">${o}/${n} ouvidas</span></button>`}).join('');
+ $('tela').innerHTML=`<div class="topo"><button class="bt" data-home="1">← Blocos</button></div>
+  <div class="card hero"><h2>🎧 Revisão Falada</h2>
+   <p>Escolha a disciplina. Em cada questão: <b>leia a pergunta</b>, tente <b>responder de cabeça</b> (ou no papel), depois <b>ouça a aula</b> e confira a <b>resposta comentada</b>. Toda citação de lei foi conferida no texto oficial.</p></div>
+  <div class="card"><h2>Disciplinas</h2><div class="blocos">${cards}</div></div>`;
+}
+function faladaDisc(id){
+ const d=(window.REV_FALADA||{disciplinas:[]}).disciplinas.find(x=>x.id===id); if(!d){faladaHome();return}
+ const itens=d.itens.map((it,i)=>`<button class="bloco" data-falada-q="${esc(it.id)}"><div class="tt">${i+1}. ${esc(it.titulo)}</div>
+   <span class="selo ${falOuv[it.id]?'feito':'pend'}">${falOuv[it.id]?'✔ ouvida':'não ouvida'}</span></button>`).join('');
+ $('tela').innerHTML=`<div class="topo"><button class="bt" data-falada="home">← Disciplinas</button></div>
+  <div class="card"><h2>${d.icone} ${esc(d.nome)}</h2><div class="blocos">${itens}</div></div>`;
+}
+function faladaQ(id){
+ const T=falTodos(), k=T.findIndex(x=>x.it.id===id); if(k<0){faladaHome();return}
+ const {d,it}=T[k], ant=T[k-1], prox=T[k+1];
+ $('tela').innerHTML=`<div class="topo"><button class="bt" data-falada-disc="${esc(d.id)}">← ${esc(d.nome)}</button></div>
+  <div class="card"><div class="meta">${d.icone} ${esc(d.nome)}</div><h2>${esc(it.titulo)}</h2>
+   <p class="assert">${esc(it.pergunta)}</p>
+   <div class="falada-audio"><audio id="fal-audio" controls preload="metadata" src="${esc(it.audio)}"></audio>
+    <div class="bt-lin">${[1,1.25,1.5,1.75].map(v=>`<button class="bt" data-fal-vel="${v}">${String(v).replace('.',',')}x</button>`).join('')}</div>
+    <p class="dica">🎧 Aula em áudio sobre esta questão. Se o áudio não tocar, confira a conexão: ele é carregado junto com a página.</p></div>
+   <details class="falada-resp"><summary class="bt pri">📖 Ver resposta comentada</summary>
+    <div class="com">${it.resposta}<p class="dica"><b>Fundamentos:</b> ${esc(it.fundamentos)}</p></div></details>
+   <div class="bt-lin">${ant?`<button class="bt" data-falada-q="${esc(ant.it.id)}">← Anterior</button>`:''}${prox?`<button class="bt pri" data-falada-q="${esc(prox.it.id)}">Próxima →</button>`:''}</div></div>`;
+ const au=$('fal-audio'); if(au){ try{au.playbackRate=+(localStorage.getItem('revdelba:falvel')||1)}catch(e){}
+   au.addEventListener('ended',()=>{falOuv[it.id]=1;falSalvar()}); au.addEventListener('timeupdate',()=>{if(au.duration&&au.currentTime/au.duration>.9&&!falOuv[it.id]){falOuv[it.id]=1;falSalvar()}}); }
+}
 document.addEventListener('click',e=>{
+ const fh=e.target.closest('[data-falada]');if(fh){faladaHome();scrollTo(0,0);return}
+ const fd=e.target.closest('[data-falada-disc]');if(fd){faladaDisc(fd.dataset.faladaDisc);scrollTo(0,0);return}
+ const fq=e.target.closest('[data-falada-q]');if(fq){faladaQ(fq.dataset.faladaQ);scrollTo(0,0);return}
+ const fv=e.target.closest('[data-fal-vel]');if(fv){const au=$('fal-audio');if(au)au.playbackRate=+fv.dataset.falVel;try{localStorage.setItem('revdelba:falvel',fv.dataset.falVel)}catch(e){}return}
  const h=e.target.closest('[data-home]');if(h){home();scrollTo(0,0);return}
  const b=e.target.closest('[data-bloco]');if(b){abrir(+b.dataset.bloco);scrollTo(0,0);return}
  const ce=e.target.closest('[data-ce]');if(ce&&!respondeu){mostrar(ce.dataset.ce);return}

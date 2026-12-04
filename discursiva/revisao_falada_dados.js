@@ -1,0 +1,130 @@
+/* Revisão Falada — gerado por ferramentas/revisao_falada.py. Não edite à mão. */
+window.REV_FALADA = {
+ "versao": "2026-12-04",
+ "disciplinas": [
+  {
+   "id": "ba",
+   "nome": "Legislação da Bahia",
+   "icone": "🏛️",
+   "itens": [
+    {
+     "id": "ba1",
+     "titulo": "Polícia Civil da Bahia: natureza, princípios e competências",
+     "pergunta": "Discorra sobre a natureza jurídica da Polícia Civil do Estado da Bahia, seus princípios institucionais e suas principais competências, segundo a Lei Estadual nº 11.370/2009. Indique também quem dirige a instituição e como é escolhido.",
+     "resposta": "<p>A Polícia Civil da Bahia é <b>órgão em regime especial de administração direta</b>, <b>vinculado à Secretaria da Segurança Pública</b> e integrante do Sistema Estadual de Segurança Pública, <b>essencial à segurança pública e à defesa das instituições democráticas</b>, fundada na promoção da cidadania, da dignidade humana e dos direitos e garantias fundamentais (art. 2º).</p>\n<p>Seus <b>princípios institucionais</b> (art. 3º) incluem os clássicos da Administração (<b>legalidade, impessoalidade, moralidade e eficiência</b>), a <b>hierarquia</b> e a <b>disciplina funcional</b>, a <b>unidade de doutrina</b> e a unidade técnico-científica aplicadas à investigação, a <b>indivisibilidade institucional e da investigação</b>, a <b>interdisciplinaridade</b>, a <b>indelegabilidade das atribuições funcionais</b>, a proteção da dignidade da pessoa humana e a <b>autonomia na execução da atividade policial</b>.</p>\n<p>Sua finalidade é o planejamento, a coordenação, a direção e a execução das <b>ações de polícia judiciária</b>, ressalvada a competência da União (art. 4º), e toda função de investigação criminal tem <b>caráter técnico-científico</b> (art. 4º, parágrafo único). Compete-lhe exercer, <b>de ofício e com exclusividade</b>, a polícia judiciária e a apuração de infrações penais, <b>exceto as militares e as privativas da Polícia Federal</b> (art. 6º, I), e <b>formalizar, com exclusividade, o inquérito policial e o termo circunstanciado</b> (art. 6º, IV).</p>\n<p>A instituição é dirigida pelo <b>Delegado-Geral da Polícia Civil</b>, <b>nomeado pelo Governador</b> dentre os <b>Delegados de Polícia Civil de classe Especial, da ativa</b> (art. 17).</p>",
+     "fundamentos": "Lei Estadual nº 11.370/2009, arts. 2º, 3º, 4º, 6º e 17.",
+     "audio": "audio_falada/ba1.mp3"
+    },
+    {
+     "id": "ba2",
+     "titulo": "O Delegado na Lei 11.370: atribuições privativas e prerrogativas",
+     "pergunta": "Quais são as principais atribuições privativas do Delegado de Polícia Civil da Bahia e quais prerrogativas a Lei nº 11.370/2009 lhe assegura no exercício da função?",
+     "resposta": "<p>O art. 50 lista as <b>atribuições privativas</b> do Delegado. Destacam-se: <b>instaurar e presidir inquéritos policiais</b> e formalizar o <b>termo circunstanciado de ocorrência</b> (I); exercer as atribuições da legislação processual penal próprias da autoridade policial (II); <b>planejar, dirigir, supervisionar e fiscalizar</b> a investigação feita pelos policiais civis (III); e <b>dirigir e supervisionar operacionalmente, com exclusividade, a investigação criminal</b> e a polícia judiciária, salvo matéria militar (VI).</p>\n<p>No curso dos procedimentos (inciso V), compete-lhe <b>expedir ordens de serviço e intimações</b> e <b>requisitar condução coercitiva</b> em caso de descumprimento injustificado; <b>comparecer ao local de crime</b> e requisitar perícias; representar pelo <b>incidente de sanidade mental</b>; <b>representar ao juiz por medidas cautelares</b> reais ou pessoais, prisões provisórias e mandados de busca e apreensão; solicitar informações e documentos; e requisitar serviços técnicos especializados.</p>\n<p>As <b>prerrogativas</b> do art. 59 são duas: <b>ser preso somente por ordem escrita da autoridade judiciária competente ou em flagrante</b>, caso em que se fará <b>imediata comunicação ao Delegado-Geral</b> (I); e <b>solicitar</b> a entidades públicas ou privadas informações, dados cadastrais, documentos, exames e perícias necessários à instrução do inquérito, <b>assinalando prazos</b> (II).</p>\n<p>No plano federal, a Lei nº 12.830/2013 reforça esse quadro: as funções do delegado são de <b>natureza jurídica, essenciais e exclusivas de Estado</b>, e o <b>indiciamento é privativo</b> do delegado, por ato fundamentado (art. 2º, caput e § 6º).</p>",
+     "fundamentos": "Lei Estadual nº 11.370/2009, arts. 50 e 59; Lei nº 12.830/2013, art. 2º.",
+     "audio": "audio_falada/ba2.mp3"
+    },
+    {
+     "id": "ba3",
+     "titulo": "Regime disciplinar do policial civil baiano",
+     "pergunta": "Um investigador de polícia civil da Bahia foi punido com suspensão de 60 dias. Explique as penalidades disciplinares previstas na Lei nº 11.370/2009, a autoridade competente para aplicar essa suspensão e os prazos de prescrição da ação disciplinar.",
+     "resposta": "<p>São <b>penalidades disciplinares</b>: <b>advertência, suspensão, demissão e cassação de aposentadoria ou disponibilidade</b> (art. 91). A <b>advertência</b> é aplicada por escrito nas faltas dos incisos I a XVII do art. 90 (art. 93). A <b>suspensão não pode exceder 90 dias</b> e cabe na <b>reincidência</b> em faltas punidas com advertência ou nas faltas dos incisos XVIII a XXXVII do art. 90 (art. 94). A <b>demissão</b> cabe, entre outros casos, em crime contra a Administração Pública, abandono de cargo, inassiduidade habitual, improbidade administrativa e acumulação ilegal (art. 95).</p>\n<p><b>Competência</b> (art. 98): o <b>Governador</b> aplica demissão e cassação; o <b>Secretário da Segurança Pública</b>, a <b>suspensão superior a 30 dias</b>; o <b>Delegado-Geral</b>, a advertência e a suspensão de até 30 dias. Assim, a <b>suspensão de 60 dias</b> do caso deve ser aplicada pelo <b>Secretário da Segurança Pública</b>.</p>\n<p><b>Prescrição da ação disciplinar</b> (art. 99): <b>5 anos</b> para infrações puníveis com demissão e cassação; <b>2 anos</b> para a suspensão; <b>180 dias</b> para a advertência.</p>\n<p>Os registros de advertência e de suspensão são <b>cancelados</b> após <b>2 e 5 anos</b> de efetivo exercício, respectivamente, sem nova infração, e o cancelamento <b>não tem efeito retroativo</b> (art. 94, §§ 1º e 2º).</p>",
+     "fundamentos": "Lei Estadual nº 11.370/2009, arts. 91, 93, 94, 95, 98 e 99.",
+     "audio": "audio_falada/ba3.mp3"
+    }
+   ]
+  },
+  {
+   "id": "pp",
+   "nome": "Delegado e Processo Penal",
+   "icone": "⚖️",
+   "itens": [
+    {
+     "id": "pp1",
+     "titulo": "Prisão em flagrante: a lavratura do auto e as comunicações",
+     "pergunta": "Ao receber um preso em flagrante por furto qualificado, como o Delegado deve conduzir a lavratura do auto? Explique a ordem dos atos, as comunicações obrigatórias, a nota de culpa, a possibilidade de fiança pela autoridade policial e o que ocorre em seguida perante o juiz.",
+     "resposta": "<p><b>Ordem dos atos</b> (CPP, art. 304): a autoridade <b>ouve o condutor</b> e colhe sua assinatura, entregando-lhe cópia do termo e recibo de entrega do preso; em seguida, ouve as <b>testemunhas</b> e, por fim, faz o <b>interrogatório</b> do conduzido, lavrando o auto. Sem testemunhas da infração, o auto é assinado, com o condutor, por <b>pelo menos duas pessoas que testemunharam a apresentação do preso</b> (§ 2º). Deve constar a informação sobre <b>filhos</b>, suas idades, eventual deficiência e o responsável por eles (§ 4º).</p>\n<p><b>Comunicações</b> (art. 306): a prisão e o local onde o preso se encontra são comunicados <b>imediatamente ao juiz, ao Ministério Público e à família</b> do preso ou pessoa por ele indicada. Em até <b>24 horas</b>, o auto vai ao juiz e, se o autuado não informar advogado, <b>cópia integral à Defensoria Pública</b>; no mesmo prazo, entrega-se ao preso a <b>nota de culpa</b>, com o motivo da prisão e os nomes do condutor e das testemunhas.</p>\n<p><b>Fiança pelo delegado</b> (art. 322): só nas infrações cuja <b>pena máxima não seja superior a 4 anos</b>. O furto qualificado tem pena de reclusão de 2 a 8 anos (CP, art. 155, § 4º), de modo que a fiança deverá ser <b>requerida ao juiz</b>, que decide em 48 horas.</p>\n<p><b>Audiência de custódia</b> (art. 310): em até <b>24 horas</b> após a prisão, o juiz realiza a audiência, <b>por videoconferência em tempo real</b> (redação da Lei nº 15.358/2026), e decide fundamentadamente: <b>relaxa</b> a prisão ilegal, <b>converte</b> em preventiva (se presentes os requisitos do art. 312 e insuficientes as cautelares diversas) ou concede <b>liberdade provisória</b>, com ou sem fiança.</p>",
+     "fundamentos": "CPP, arts. 304, 306, 310 e 322; CP, art. 155, § 4º.",
+     "audio": "audio_falada/pp1.mp3"
+    },
+    {
+     "id": "pp2",
+     "titulo": "Prisão temporária × prisão preventiva: a representação do Delegado",
+     "pergunta": "Durante inquérito que apura um homicídio qualificado, o Delegado pretende representar por uma prisão cautelar do principal suspeito. Diferencie a prisão temporária da preventiva quanto a cabimento, momento, prazo e requisitos, e indique qual seria mais adequada nessa fase.",
+     "resposta": "<p>A <b>prisão temporária</b> (Lei nº 7.960/1989) é própria da <b>fase de investigação</b>. Cabe quando <b>imprescindível para as investigações do inquérito</b> (art. 1º, I), quando o indiciado não tiver residência fixa ou não fornecer elementos para sua identificação (II) e quando houver <b>fundadas razões de autoria ou participação</b> nos crimes do inciso III, entre eles o <b>homicídio doloso</b>. É decretada pelo juiz, <b>mediante representação da autoridade policial</b> (ouvido antes o MP) ou requerimento do MP, em decisão fundamentada proferida em <b>24 horas</b> (art. 2º, §§ 1º e 2º). O <b>prazo é de 5 dias, prorrogável por igual período</b> em caso de extrema e comprovada necessidade (art. 2º); nos <b>crimes hediondos</b>, como o homicídio qualificado, é de <b>30 dias, prorrogável por igual período</b> (Lei nº 8.072/1990, art. 2º, § 4º). Findo o prazo, o preso é <b>solto independentemente de nova ordem</b>, salvo prorrogação ou preventiva já comunicada (art. 2º, § 7º).</p>\n<p>A <b>prisão preventiva</b> cabe <b>em qualquer fase da investigação ou do processo</b>, decretada pelo juiz a requerimento do MP, do querelante ou do assistente, <b>ou por representação da autoridade policial</b> (CPP, art. 311). Exige <b>prova da existência do crime, indício suficiente de autoria e perigo gerado pelo estado de liberdade</b>, para garantia da ordem pública ou econômica, por conveniência da instrução ou para assegurar a aplicação da lei penal (art. 312), em fatos <b>novos ou contemporâneos</b> (§ 2º), sendo vedada a decretação com base na <b>gravidade abstrata</b> do delito (§ 4º). Não tem prazo legal fixo e exige as hipóteses do art. 313 (por exemplo, crime doloso com pena máxima superior a 4 anos).</p>\n<p>Na fase de inquérito, se a prisão for <b>imprescindível para as investigações</b>, a medida própria é a <b>temporária de 30 dias</b>; se houver risco concreto à ordem pública ou à instrução, o delegado pode representar pela <b>preventiva</b>.</p>",
+     "fundamentos": "Lei nº 7.960/1989, arts. 1º e 2º; Lei nº 8.072/1990, art. 2º, § 4º; CPP, arts. 311, 312 e 313.",
+     "audio": "audio_falada/pp2.mp3"
+    },
+    {
+     "id": "pp3",
+     "titulo": "O inquérito policial na Lei 12.830: indiciamento, avocação e remoção",
+     "pergunta": "Explique, à luz da Lei nº 12.830/2013, a natureza das funções do Delegado de Polícia, o alcance da sua atribuição de conduzir a investigação, os requisitos do indiciamento e as garantias contra a avocação ou redistribuição do inquérito e contra a remoção do delegado.",
+     "resposta": "<p>As funções de polícia judiciária e a apuração de infrações penais exercidas pelo delegado são de <b>natureza jurídica, essenciais e exclusivas de Estado</b> (art. 2º, caput).</p>\n<p>Ao delegado, como <b>autoridade policial</b>, cabe a <b>condução da investigação criminal</b> por meio do <b>inquérito policial ou outro procedimento previsto em lei</b>, que tem por objetivo apurar <b>as circunstâncias, a materialidade e a autoria</b> das infrações penais (§ 1º). Durante a investigação, cabe-lhe <b>requisitar perícias, informações, documentos e dados</b> de interesse da apuração (§ 2º).</p>\n<p>O <b>indiciamento é privativo do delegado</b> e se dá por <b>ato fundamentado</b>, mediante <b>análise técnico-jurídica</b> do fato, indicando <b>autoria, materialidade e circunstâncias</b> (§ 6º).</p>\n<p>O inquérito em curso <b>somente pode ser avocado ou redistribuído por superior hierárquico</b>, <b>mediante despacho fundamentado</b>, por <b>motivo de interesse público</b> ou por <b>inobservância de procedimentos</b> previstos em regulamento que prejudique a eficácia da investigação (§ 4º). E a <b>remoção do delegado</b> só ocorre <b>por ato fundamentado</b> (§ 5º).</p>\n<p>Essas garantias protegem a investigação de interferências e asseguram a <b>autonomia técnica</b> do delegado, em harmonia com a Lei Orgânica baiana, que prevê a autonomia na execução da atividade policial como princípio (Lei nº 11.370/2009, art. 3º, XII).</p>",
+     "fundamentos": "Lei nº 12.830/2013, art. 2º, caput e §§ 1º, 2º, 4º, 5º e 6º; Lei Estadual nº 11.370/2009, art. 3º, XII.",
+     "audio": "audio_falada/pp3.mp3"
+    }
+   ]
+  },
+  {
+   "id": "le",
+   "nome": "Leis Penais Especiais",
+   "icone": "📕",
+   "itens": [
+    {
+     "id": "le1",
+     "titulo": "Organização criminosa: conceito, meios de prova e colaboração premiada",
+     "pergunta": "Defina organização criminosa segundo a Lei nº 12.850/2013, enumere os meios de obtenção da prova nela previstos e explique a atuação do Delegado de Polícia na colaboração premiada.",
+     "resposta": "<p><b>Conceito</b> (art. 1º, § 1º): é a <b>associação de 4 ou mais pessoas</b>, <b>estruturalmente ordenada</b> e caracterizada pela <b>divisão de tarefas, ainda que informalmente</b>, com o objetivo de obter, direta ou indiretamente, <b>vantagem de qualquer natureza</b>, mediante a prática de infrações penais cujas <b>penas máximas sejam superiores a 4 anos</b>, ou que sejam de <b>caráter transnacional</b>.</p>\n<p><b>Meios de obtenção da prova</b> (art. 3º), admitidos <b>em qualquer fase da persecução</b>: <b>colaboração premiada</b>; <b>captação ambiental</b> de sinais eletromagnéticos, ópticos ou acústicos; <b>ação controlada</b>; <b>acesso a registros</b> de ligações, a dados cadastrais e a informações eleitorais ou comerciais; <b>interceptação</b> de comunicações telefônicas e telemáticas; <b>afastamento dos sigilos</b> financeiro, bancário e fiscal; <b>infiltração de policiais</b>; e <b>cooperação</b> entre instituições e órgãos.</p>\n<p><b>Colaboração premiada</b> (art. 4º): o juiz pode conceder <b>perdão judicial</b>, <b>reduzir a pena em até 2/3</b> ou substituí-la por restritiva de direitos, desde que da colaboração advenha um dos resultados legais (identificação de coautores, revelação da estrutura, prevenção de infrações, recuperação do produto ou localização da vítima com integridade preservada). O <b>delegado de polícia, nos autos do inquérito, com a manifestação do Ministério Público</b>, pode <b>representar ao juiz pela concessão do perdão judicial</b>, ainda que o benefício não constasse da proposta inicial (art. 4º, § 2º).</p>\n<p>Lembre a distinção: a <b>associação criminosa</b> do CP (art. 288) exige 3 ou mais pessoas, sem os requisitos de estrutura e de pena da organização criminosa.</p>",
+     "fundamentos": "Lei nº 12.850/2013, arts. 1º, § 1º, 3º e 4º, caput e § 2º; CP, art. 288.",
+     "audio": "audio_falada/le1.mp3"
+    },
+    {
+     "id": "le2",
+     "titulo": "Abuso de autoridade: o elemento subjetivo e os crimes do dia a dia policial",
+     "pergunta": "Explique o elemento subjetivo exigido pela Lei nº 13.869/2019 para configurar o crime de abuso de autoridade e analise duas condutas típicas que podem envolver a atividade policial: a exposição do preso e o cumprimento de mandado de busca domiciliar.",
+     "resposta": "<p>A lei pune o agente público, servidor ou não, que, no exercício das funções ou a pretexto de exercê-las, abuse do poder (art. 1º). Mas as condutas só são crime quando praticadas com <b>finalidade específica</b>: <b>prejudicar outrem</b>, <b>beneficiar a si mesmo ou a terceiro</b>, ou por <b>mero capricho ou satisfação pessoal</b> (art. 1º, § 1º). É o chamado <b>dolo específico</b>. Além disso, a <b>divergência na interpretação de lei ou na avaliação de fatos e provas não configura abuso</b> (§ 2º), o que afasta o chamado crime de hermenêutica.</p>\n<p><b>Exposição do preso</b> (art. 13): é crime <b>constranger o preso</b>, mediante violência, grave ameaça ou redução de sua capacidade de resistência, a <b>exibir-se ou ter o corpo exibido à curiosidade pública</b> ou a <b>submeter-se a situação vexatória</b> não autorizada em lei. Pena: detenção de 1 a 4 anos e multa, sem prejuízo da pena da violência.</p>\n<p><b>Ingresso em domicílio</b> (art. 22): é crime invadir ou adentrar imóvel alheio clandestina ou astuciosamente, ou à revelia do ocupante, <b>sem determinação judicial ou fora das condições legais</b>; incorre na mesma pena quem <b>cumpre mandado de busca e apreensão domiciliar após as 21h ou antes das 5h</b> (§ 1º, III). <b>Não há crime</b> se o ingresso for para <b>prestar socorro</b> ou quando houver <b>fundados indícios de situação de flagrante delito ou de desastre</b> (§ 2º).</p>",
+     "fundamentos": "Lei nº 13.869/2019, arts. 1º, 13 e 22.",
+     "audio": "audio_falada/le2.mp3"
+    },
+    {
+     "id": "le3",
+     "titulo": "Lei Maria da Penha: o que o Delegado faz no atendimento",
+     "pergunta": "Uma mulher procura a delegacia relatando agressões do companheiro e ameaças de morte. Descreva as providências que o Delegado deve adotar segundo a Lei nº 11.340/2006, inclusive quanto ao pedido de medidas protetivas, ao afastamento do agressor do lar e à monitoração eletrônica.",
+     "resposta": "<p><b>Atendimento</b>: a mulher tem direito a atendimento policial e pericial <b>especializado, ininterrupto</b> e prestado preferencialmente por servidoras do sexo feminino capacitadas (art. 10-A), com <b>salvaguarda da integridade</b>, <b>sem contato com o investigado</b> e <b>sem revitimização</b> (§ 1º).</p>\n<p><b>Providências do art. 11</b>: garantir <b>proteção policial</b>, comunicando de imediato o MP e o Judiciário; encaminhar a ofendida ao hospital e ao <b>IML</b>; fornecer <b>transporte para abrigo</b> quando houver risco de vida; acompanhá-la para retirar seus pertences; e <b>informá-la dos seus direitos</b>.</p>\n<p><b>Procedimentos do art. 12</b>: ouvir a ofendida, lavrar o boletim e tomar a representação a termo, se apresentada; colher as provas; <b>remeter ao juiz, em 48 horas, expediente apartado com o pedido de medidas protetivas</b>; determinar o <b>exame de corpo de delito</b>; ouvir o agressor e as testemunhas; identificar o agressor e juntar seus antecedentes; e <b>verificar se ele tem registro de porte ou posse de arma de fogo</b>, notificando o órgão competente.</p>\n<p><b>Afastamento do lar</b> (art. 12-C): verificado <b>risco atual ou iminente</b> à vida ou à integridade da mulher ou de seus dependentes, o agressor é <b>imediatamente afastado</b> pelo juiz; <b>pelo delegado, quando o Município não for sede de comarca</b>; ou pelo policial, quando além disso não houver delegado disponível. Nessas duas últimas hipóteses, o <b>juiz é comunicado em até 24 horas</b> e decide em igual prazo.</p>\n<p><b>Monitoração eletrônica</b> (art. 12-D, incluído pela Lei nº 15.383/2026): nas mesmas situações de risco, o agressor é imediatamente submetido à monitoração, <b>pelo juiz</b> ou <b>pelo delegado, quando o Município não for sede de comarca</b>, com comunicação ao juiz em 24 horas. Aqui <b>não há a hipótese do policial</b>.</p>",
+     "fundamentos": "Lei nº 11.340/2006, arts. 10-A, 11, 12, 12-C e 12-D (este incluído pela Lei nº 15.383/2026).",
+     "audio": "audio_falada/le3.mp3"
+    }
+   ]
+  },
+  {
+   "id": "at",
+   "nome": "Atualidades 2026",
+   "icone": "🆕",
+   "itens": [
+    {
+     "id": "at1",
+     "titulo": "Marco legal do combate ao crime organizado (Lei 15.358/2026): o crime do art. 2º",
+     "pergunta": "Explique o crime previsto no art. 2º da Lei nº 15.358/2026, indicando quem pode praticá-lo, exemplos de condutas típicas, a pena, a causa de aumento ligada à liderança e o tratamento como crime hediondo.",
+     "resposta": "<p>A Lei nº 15.358/2026 instituiu o <b>marco legal do combate ao crime organizado</b>. Seu art. 2º pune, <b>independentemente de razões ou motivações</b>, a prática de determinadas condutas <b>por integrante de organização criminosa ultraviolenta, grupo paramilitar ou milícia privada</b>.</p>\n<p>Entre as condutas estão: usar <b>violência ou grave ameaça para impor controle ou domínio sobre territórios</b> ou comunidades (I); <b>obstruir a atuação das forças de segurança</b> com barricadas, bloqueios, incêndios ou outros meios (III); <b>impor controle social</b> sobre atividade econômica ou serviços (IV); usar explosivos ou armas contra <b>instituições financeiras, bases de valores ou carros-fortes</b> (V); <b>promover ataques contra instituições prisionais</b> (VI); e sabotar ou se apoderar de <b>serviços essenciais</b>, como portos, aeroportos, hospitais, escolas e instalações de energia (IX).</p>\n<p>A <b>pena é de reclusão de 20 a 40 anos</b>, sem prejuízo das penas da ameaça, da violência ou de outros crimes. A pena <b>aumenta de 2/3 ao dobro</b> se o agente <b>exercer comando ou liderança</b>, individual ou coletiva, ainda que não pratique pessoalmente os atos de execução (§ 1º, I).</p>\n<p>Os crimes do <b>caput e dos §§ 1º e 3º do art. 2º e do art. 3º</b> são <b>hediondos</b> para todos os fins (art. 4º), e as condutas da lei, assim como a constituição de milícia privada do art. 288-A do CP, são <b>formas especiais de organização criminosa</b>, aplicando-se no que couber a Lei nº 12.850/2013 (art. 4º, parágrafo único).</p>",
+     "fundamentos": "Lei nº 15.358/2026, arts. 1º, 2º e 4º; CP, art. 288-A; Lei nº 12.850/2013.",
+     "audio": "audio_falada/at1.mp3"
+    },
+    {
+     "id": "at2",
+     "titulo": "Lei 15.358/2026: prazos do inquérito e a revisão pedida pelo Delegado",
+     "pergunta": "Quais regras especiais a Lei nº 15.358/2026 trouxe para o inquérito policial e para as representações do Delegado nos crimes que ela prevê? Explique também o que acontece se os prazos forem descumpridos e se a representação do delegado for indeferida.",
+     "resposta": "<p><b>Prazos do inquérito</b> (art. 5º, caput): nos crimes da lei, o inquérito será concluído em <b>90 dias, se o indiciado estiver preso</b>, e em <b>270 dias, se estiver solto</b>, <b>prorrogáveis por igual período</b>.</p>\n<p><b>Representações e requerimentos</b>: o juiz decide as representações do delegado ou os requerimentos do MP em <b>15 dias</b> da conclusão dos autos (§ 1º); havendo representação do delegado, o MP dá <b>parecer em 5 dias</b> (§ 2º); em caso de <b>urgência ou risco de ineficácia</b> da medida, o MP se manifesta e o juiz decide no <b>prazo simultâneo de 24 horas</b>, facultada manifestação posterior (§ 3º).</p>\n<p><b>Descumprimento dos prazos</b>: <b>não gera automaticamente o relaxamento da prisão</b> ou a liberdade do preso; o juiz avalia as circunstâncias do caso concreto (§ 4º). As regras valem, no que couber, para o procedimento investigatório do MP (§ 5º).</p>\n<p><b>Indeferimento da representação</b>: se o juiz indeferir a representação do delegado e o MP não recorrer, o <b>próprio delegado pode, em 48 horas, submeter a matéria à revisão da instância superior do Ministério Público</b>, que delibera no mesmo prazo (§ 6º).</p>",
+     "fundamentos": "Lei nº 15.358/2026, art. 5º.",
+     "audio": "audio_falada/at2.mp3"
+    },
+    {
+     "id": "at3",
+     "titulo": "Preventiva atualizada: periculosidade concreta (Lei 15.272/2025) e a nova hipótese do art. 313",
+     "pergunta": "Quais critérios a legislação recente passou a exigir para a aferição da periculosidade do agente na prisão preventiva? Explique também a vedação à preventiva baseada na gravidade abstrata e as novas hipóteses de admissibilidade do art. 313 do CPP incluídas em 2026.",
+     "resposta": "<p>A Lei nº 15.272/2025 incluiu o <b>§ 3º no art. 312 do CPP</b>: na aferição da <b>periculosidade do agente</b>, geradora de risco à ordem pública, devem ser considerados: <b>o modus operandi</b>, inclusive o uso reiterado de violência ou grave ameaça e a premeditação (I); <b>a participação em organização criminosa</b> (II); <b>a natureza, a quantidade e a variedade de drogas, armas ou munições</b> apreendidas (III); e <b>o fundado receio de reiteração delitiva</b>, inclusive pela existência de outros inquéritos e ações penais em curso (IV).</p>\n<p>Ao mesmo tempo, o <b>§ 4º</b> reafirma que é <b>incabível a preventiva com base na gravidade abstrata</b> do delito: a periculosidade e o risco devem ser <b>concretamente demonstrados</b>. E a decisão deve se fundar em <b>fatos novos ou contemporâneos</b> (§ 2º).</p>\n<p>Em 2026, o <b>art. 313</b> ganhou duas hipóteses de admissibilidade: crime cometido por <b>integrante de organização criminosa ultraviolenta, grupo paramilitar ou milícia privada</b>, no contexto das condutas do art. 2º do marco legal do combate ao crime organizado (inciso V, Lei nº 15.358/2026); e <b>crimes contra a dignidade sexual de criança ou adolescente</b> e os dos arts. 240 a 241-D e 244-A do ECA (inciso VI, Lei nº 15.487/2026).</p>\n<p>Para o delegado, isso significa que a <b>representação por preventiva</b> deve descrever esses elementos concretos (modus operandi, vínculo com facção, apreensões, outros procedimentos), e não apenas a gravidade do tipo penal.</p>",
+     "fundamentos": "CPP, arts. 312, §§ 2º a 4º (Leis nº 13.964/2019 e 15.272/2025), e 313, V e VI (Leis nº 15.358/2026 e 15.487/2026).",
+     "audio": "audio_falada/at3.mp3"
+    }
+   ]
+  }
+ ]
+};
