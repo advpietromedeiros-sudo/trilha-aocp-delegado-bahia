@@ -150,6 +150,8 @@ kbd{background:#fff;color:var(--azul);border-radius:5px;padding:0 6px;font:600 .
 .falada-resp summary{list-style:none;display:inline-block;margin:6px 0 10px;cursor:pointer}
 .falada-resp summary::-webkit-details-marker{display:none}
 .falada-resp .com p{text-align:justify}
+.falada-resp .com p:last-of-type:has(b:first-child){}
+.falada-resp .com p.macete{background:#fff8d6;border-left:4px solid #e0a800;padding:10px 12px;border-radius:10px}
 </style>
 </head>
 <body>
@@ -486,14 +488,21 @@ function falSalvar(){try{localStorage.setItem(FALADA_CHAVE,JSON.stringify(falOuv
 function falTodos(){const R=window.REV_FALADA;return R?R.disciplinas.flatMap(d=>d.itens.map(it=>({d,it}))):[]}
 function faladaHome(){
  const R=window.REV_FALADA; if(!R){home();return}
- const cards=R.disciplinas.map(d=>{const n=d.itens.length,o=d.itens.filter(it=>falOuv[it.id]).length;
+ const cartao=d=>{const n=d.itens.length,o=d.itens.filter(it=>falOuv[it.id]).length;
    return `<button class="bloco" data-falada-disc="${esc(d.id)}"><div class="tt">${d.icone} ${esc(d.nome)}</div>
      <div class="meta">${n} questões subjetivas com áudio</div><div class="prog"><i style="width:${Math.round(100*o/n)}%"></i></div>
-     <span class="selo ${o===n?'feito':'pend'}">${o}/${n} ouvidas</span></button>`}).join('');
+     <span class="selo ${o===n?'feito':'pend'}">${o}/${n} ouvidas</span></button>`};
+ const nomesG=[...new Set(R.disciplinas.map(d=>d.grupo||'Revisão por disciplina'))];
+ const descG={'Prazos, qualificadoras e aumentos':'⏱️ Prazos, datas, frações, qualificadoras e causas de aumento — o que a AOCP mais cobra, com <b>macetes</b> e as <b>novidades</b> de 2024 a 2026.',
+  'Peças práticas':'🦴 Como descobrir a peça, o esqueleto <b>"É PRA FAZER DIREITO E PEDIR"</b>, as fórmulas de artigos de cada representação e o fecho que não zera.',
+  'Capítulos completos':'📖 Prisão preventiva, prisão temporária e crimes hediondos <b>artigo por artigo</b>, com todas as atualizações até 2026.'};
+ const iconeG={'Prazos, qualificadoras e aumentos':'⏱️ ','Peças práticas':'🦴 ','Capítulos completos':'📖 '};
+ const grupos=nomesG.map(g=>`<div class="card"><h2>${iconeG[g]||''}${esc(g)}</h2>${descG[g]?`<p class="dica">${descG[g]}</p>`:''}
+   <div class="blocos">${R.disciplinas.filter(d=>(d.grupo||'Revisão por disciplina')===g).map(cartao).join('')}</div></div>`).join('');
  $('tela').innerHTML=`<div class="topo"><button class="bt" data-home="1">← Blocos</button></div>
   <div class="card hero"><h2>🎧 Revisão Falada</h2>
    <p>Escolha a disciplina. Em cada questão: <b>leia a pergunta</b>, tente <b>responder de cabeça</b> (ou no papel), depois <b>ouça a aula</b> e confira a <b>resposta comentada</b>. Toda citação de lei foi conferida no texto oficial.</p></div>
-  <div class="card"><h2>Disciplinas</h2><div class="blocos">${cards}</div></div>`;
+  ${grupos}`;
 }
 function faladaDisc(id){
  const d=(window.REV_FALADA||{disciplinas:[]}).disciplinas.find(x=>x.id===id); if(!d){faladaHome();return}
@@ -512,7 +521,7 @@ function faladaQ(id){
     <div class="bt-lin">${[1,1.25,1.5,1.75].map(v=>`<button class="bt" data-fal-vel="${v}">${String(v).replace('.',',')}x</button>`).join('')}</div>
     <p class="dica">🎧 Aula em áudio sobre esta questão. Se o áudio não tocar, confira a conexão: ele é carregado junto com a página.</p></div>
    <details class="falada-resp"><summary class="bt pri">📖 Ver resposta comentada</summary>
-    <div class="com">${it.resposta}<p class="dica"><b>Fundamentos:</b> ${esc(it.fundamentos)}</p></div></details>
+    <div class="com">${it.resposta.replace(/<p>(🧠\s*<b>Macete)/g,'<p class="macete">$1')}<p class="dica"><b>Fundamentos:</b> ${esc(it.fundamentos)}</p></div></details>
    <div class="bt-lin">${ant?`<button class="bt" data-falada-q="${esc(ant.it.id)}">← Anterior</button>`:''}${prox?`<button class="bt pri" data-falada-q="${esc(prox.it.id)}">Próxima →</button>`:''}</div></div>`;
  const au=$('fal-audio'); if(au){ try{au.playbackRate=+(localStorage.getItem('revdelba:falvel')||1)}catch(e){}
    au.addEventListener('ended',()=>{falOuv[it.id]=1;falSalvar()}); au.addEventListener('timeupdate',()=>{if(au.duration&&au.currentTime/au.duration>.9&&!falOuv[it.id]){falOuv[it.id]=1;falSalvar()}}); }
