@@ -379,7 +379,12 @@
       '#grf-paleta .grf-aviso{position:fixed;right:52px;top:50%;transform:translateY(-50%);background:#b71c1c;color:#fff;' +
       'padding:6px 10px;border-radius:8px;font-size:13px;white-space:nowrap;box-shadow:0 2px 10px rgba(0,0,0,.25)}' +
       '#grf-paleta .grf-aviso[hidden]{display:none}' +
-      '@media print{#grf-paleta{display:none !important}}';
+      /* 03/12/2026 (titular): no tablet não há tecla G — botão flutuante que abre e fecha a paleta */
+      '#grf-fab{position:fixed;right:14px;bottom:16px;z-index:2147482999;width:54px;height:54px;border-radius:50%;' +
+      'border:2px solid #0d47a1;background:#fff;color:#0d47a1;font-size:24px;line-height:1;cursor:pointer;' +
+      'box-shadow:0 4px 16px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;padding:0}' +
+      '#grf-fab[hidden]{display:none}#grf-fab:focus-visible{outline:3px solid #0d47a1;outline-offset:3px}' +
+      '@media print{#grf-paleta,#grf-fab{display:none !important}}';
     CORES.forEach(function (c) { css += 'body.grf-cor-' + c.id + ' ::selection{background:' + c.fundo + ';color:#111}'; });
     var s = document.createElement('style'); s.id = 'grf-estilo'; s.textContent = css;
     (document.head || document.documentElement).appendChild(s);
@@ -406,7 +411,7 @@
       '<button type="button" data-ferramenta="borracha" aria-pressed="false" aria-label="Borracha: clique num grifo para apagá-lo" title="Borracha: clique num grifo para apagá-lo">🧽</button>' +
       '<button type="button" class="grf-limpar" aria-label="Limpar esta tela" title="Limpar os grifos desta tela">🗑</button>' +
       '<span class="grf-aviso" hidden></span>' +
-      '<p class="grf-dica">Escolha a cor e selecione o texto: ele fica grifado. Os grifos ficam salvos neste navegador. G abre e fecha.</p>';
+      '<p class="grf-dica">Escolha a cor e selecione o texto: ele fica grifado. Os grifos ficam salvos neste navegador. G ou o botão ✏️ abrem e fecham.</p>';
     paleta.innerHTML = h;
     paleta.addEventListener('mousedown', function (e) { if (e.target.closest('button')) e.preventDefault(); }); /* não perde a seleção */
     paleta.addEventListener('click', function (e) {
@@ -457,8 +462,20 @@
     el.textContent = lista.length ? String(lista.length) : '';
     el.title = lista.length ? lista.length + ' grifo(s) nesta tela' + (fora ? ' (' + fora + ' fora da vista agora)' : '') : '';
   }
-  function abrir() { montar().hidden = false; marcarCorpo(); contar(); }
-  function fechar() { if (paleta) { paleta.hidden = true; rotuloLimpar(); } marcarCorpo(); }
+  function abrir() { montar().hidden = false; marcarCorpo(); contar(); botao(); }
+  function fechar() { if (paleta) { paleta.hidden = true; rotuloLimpar(); } marcarCorpo(); botao(); }
+  /* botão flutuante (03/12/2026): some com a paleta aberta, que tem o próprio botão de fechar */
+  var fab = null;
+  function botao() {
+    if (!document.body) return;
+    if (!fab) {
+      fab = document.createElement('button'); fab.type = 'button'; fab.id = 'grf-fab'; fab.textContent = '✏️';
+      fab.setAttribute('aria-label', 'Abrir a paleta de grifos'); fab.title = 'Grifar (abre a paleta de cores)';
+      fab.addEventListener('click', function (e) { e.preventDefault(); abrir(); });
+      document.body.appendChild(fab);
+    }
+    fab.hidden = !!(paleta && !paleta.hidden);
+  }
   function alternar() { if (paleta && !paleta.hidden) fechar(); else abrir(); }
   function aviso(txt) { try { console.warn('[grifos] ' + txt); } catch (e) { /* sem console */ } if (paleta) paleta.querySelector('.grf-dica').textContent = txt; }
   function campo(el) {
@@ -475,6 +492,18 @@
     if (!paleta || paleta.hidden || ferramenta === 'borracha' || paleta.contains(e.target) || campo(e.target)) return;
     setTimeout(function () { grifarSelecao(ferramenta); }, 0);
   });
+  /* 03/12/2026: no tablet e no celular, soltar o dedo depois de selecionar grifa o trecho (como o mouseup) */
+  document.addEventListener('touchend', function (e) {
+    if (!paleta || paleta.hidden || ferramenta === 'borracha' || paleta.contains(e.target) || campo(e.target)) return;
+    setTimeout(function () { grifarSelecao(ferramenta); }, 350);
+  });
+  document.addEventListener('selectionchange', function () {
+    /* iPad/Android: a seleção por toque às vezes termina sem touchend no texto (alças de seleção) */
+    if (!paleta || paleta.hidden || ferramenta === 'borracha') return;
+    clearTimeout(selTimer); selTimer = setTimeout(function () { var sel = window.getSelection && window.getSelection();
+      if (sel && !sel.isCollapsed && 'ontouchstart' in window) grifarSelecao(ferramenta); }, 1500);
+  });
+  var selTimer = 0;
   document.addEventListener('click', function (e) {
     if (!paleta || paleta.hidden || ferramenta !== 'borracha') return;
     var m = e.target.closest && e.target.closest('mark.grf[data-grf]');
@@ -483,7 +512,7 @@
     apagar(m.getAttribute('data-grf'));
   }, true);
 
-  function iniciar() { estilo(); aplicar(); retomar(); }
+  function iniciar() { estilo(); aplicar(); retomar(); botao(); }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', iniciar); else iniciar();
 
   window.Grifa = { abrir: abrir, fechar: fechar, alternar: alternar, escolher: escolher, grifarSelecao: grifarSelecao,
