@@ -215,8 +215,8 @@ for disc in D:
     itens = []
     for it in disc["itens"]:
         itens.append({k: it[k] for k in ("id", "titulo", "pergunta", "resposta", "fundamentos")} | {"audio": f"audio_falada/{it['id']}.mp3"})
-        falas.append({"id": it["id"], "texto": it["fala"]})
-    dados["disciplinas"].append({"id": disc["id"], "nome": disc["nome"], "icone": disc["icone"], "grupo": disc.get("grupo", "Revisão por disciplina"), "itens": itens})
+        falas.append({"id": it["id"], "texto": it["fala"], "voz": disc.get("voz", "antonio")})
+    dados["disciplinas"].append({"id": disc["id"], "nome": disc["nome"], "icone": disc["icone"], "grupo": disc.get("grupo", "Revisão por disciplina"), "voz": disc.get("voz", "antonio"), "itens": itens})
 
 js = ("/* Revisão Falada — gerado por ferramentas/revisao_falada.py. Não edite à mão. */\n"
       "window.REV_FALADA = " + json.dumps(dados, ensure_ascii=False, indent=1) + ";\n")

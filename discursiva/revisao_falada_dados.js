@@ -7,6 +7,7 @@ window.REV_FALADA = {
    "nome": "Legislação da Bahia",
    "icone": "🏛️",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "ba1",
@@ -39,6 +40,7 @@ window.REV_FALADA = {
    "nome": "Delegado e Processo Penal",
    "icone": "⚖️",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "pp1",
@@ -71,6 +73,7 @@ window.REV_FALADA = {
    "nome": "Leis Penais Especiais",
    "icone": "📕",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "le1",
@@ -103,6 +106,7 @@ window.REV_FALADA = {
    "nome": "Atualidades 2026",
    "icone": "🆕",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "at1",
@@ -135,6 +139,7 @@ window.REV_FALADA = {
    "nome": "Direito Ambiental",
    "icone": "🌳",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "am1",
@@ -175,6 +180,7 @@ window.REV_FALADA = {
    "nome": "Direito Tributário",
    "icone": "💰",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "tr1",
@@ -215,6 +221,7 @@ window.REV_FALADA = {
    "nome": "Direito Civil e Empresarial",
    "icone": "📜",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "cv1",
@@ -255,6 +262,7 @@ window.REV_FALADA = {
    "nome": "Direito Processual Civil",
    "icone": "🧾",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "pc1",
@@ -295,6 +303,7 @@ window.REV_FALADA = {
    "nome": "Criminologia",
    "icone": "🧠",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "cr1",
@@ -335,6 +344,7 @@ window.REV_FALADA = {
    "nome": "Medicina Legal",
    "icone": "🩺",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "ml1",
@@ -375,6 +385,7 @@ window.REV_FALADA = {
    "nome": "Direito Administrativo",
    "icone": "🏢",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "ad1",
@@ -415,6 +426,7 @@ window.REV_FALADA = {
    "nome": "Direito Constitucional",
    "icone": "📘",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "co1",
@@ -455,6 +467,7 @@ window.REV_FALADA = {
    "nome": "Legislação Penal Extravagante",
    "icone": "📚",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "lx1",
@@ -503,6 +516,7 @@ window.REV_FALADA = {
    "nome": "Direito Penal",
    "icone": "⚔️",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "pe1",
@@ -543,6 +557,7 @@ window.REV_FALADA = {
    "nome": "Direito Processual Penal",
    "icone": "🔎",
    "grupo": "Revisão por disciplina",
+   "voz": "antonio",
    "itens": [
     {
      "id": "pr1",
@@ -583,6 +598,7 @@ window.REV_FALADA = {
    "nome": "Bahia, Constitucional e Administrativo: prazos",
    "icone": "🏛️",
    "grupo": "Prazos, qualificadoras e aumentos",
+   "voz": "antonio",
    "itens": [
     {
      "id": "pb1",
@@ -655,6 +671,7 @@ window.REV_FALADA = {
    "nome": "Leis Extravagantes I: números",
    "icone": "📚",
    "grupo": "Prazos, qualificadoras e aumentos",
+   "voz": "antonio",
    "itens": [
     {
      "id": "xa1",
@@ -727,6 +744,7 @@ window.REV_FALADA = {
    "nome": "Leis Extravagantes II: números",
    "icone": "📕",
    "grupo": "Prazos, qualificadoras e aumentos",
+   "voz": "antonio",
    "itens": [
     {
      "id": "xb1",
@@ -799,6 +817,7 @@ window.REV_FALADA = {
    "nome": "Penal: qualificadoras e aumentos",
    "icone": "⚔️",
    "grupo": "Prazos, qualificadoras e aumentos",
+   "voz": "antonio",
    "itens": [
     {
      "id": "pq1",
@@ -871,6 +890,7 @@ window.REV_FALADA = {
    "nome": "Processo Penal: prazos",
    "icone": "⏱️",
    "grupo": "Prazos, qualificadoras e aumentos",
+   "voz": "antonio",
    "itens": [
     {
      "id": "pz1",
@@ -943,6 +963,7 @@ window.REV_FALADA = {
    "nome": "Peças práticas do Delegado",
    "icone": "🦴",
    "grupo": "Peças práticas",
+   "voz": "antonio",
    "itens": [
     {
      "id": "pk1",
@@ -1031,6 +1052,7 @@ window.REV_FALADA = {
    "nome": "Crimes hediondos — capítulo completo",
    "icone": "⛓️",
    "grupo": "Capítulos completos",
+   "voz": "antonio",
    "itens": [
     {
      "id": "ch1",
@@ -1095,6 +1117,7 @@ window.REV_FALADA = {
    "nome": "Prisão preventiva — capítulo completo",
    "icone": "🔐",
    "grupo": "Capítulos completos",
+   "voz": "antonio",
    "itens": [
     {
      "id": "cp1",
@@ -1175,6 +1198,7 @@ window.REV_FALADA = {
    "nome": "Prisão temporária — capítulo completo",
    "icone": "⏳",
    "grupo": "Capítulos completos",
+   "voz": "antonio",
    "itens": [
     {
      "id": "ct1",
@@ -1223,6 +1247,144 @@ window.REV_FALADA = {
      "resposta": "<p><b>Por que o rol de hediondos importa:</b> a Lei 8.072/1990, art. 2º, § 4º, fixa temporária de <b>30 + 30 dias</b> \"nos crimes previstos neste artigo\" (hediondos, tortura, tráfico e terrorismo). Prevalece na doutrina que o dispositivo também <b>amplia o cabimento</b> da temporária a todo hediondo e equiparado, ainda que fora do rol do art. 1º, III, da Lei 7.960 — sempre com a imprescindibilidade exigida pelo STF.</p><p><b>Novidades no rol de hediondos:</b> <b>feminicídio</b> (art. 1º, I-B, CP art. 121-A — <b>Lei 14.994/2024</b>); induzimento ao suicídio ou à automutilação pela internet, <b>sequestro contra menor de 18 anos</b> e <b>tráfico de pessoas contra criança ou adolescente</b> (incisos X, XI e XII — <b>Lei 14.811/2024</b>); lesão gravíssima e lesão seguida de morte contra agentes de segurança, membros do Judiciário, MP, Defensoria, Advocacia Pública, oficial de justiça ou <b>nas dependências de instituição de ensino</b> (I-A — <b>Leis 15.134 e 15.159/2025</b>); <b>vicaricídio</b> (I-C, CP art. 121-B — <b>Lei 15.384/2026</b>); crimes de pornografia infantil e exploração sexual do ECA (parágrafo único, VII — redação da <b>Lei 15.487/2026</b>); e <b>domínio social estruturado</b> e seu favorecimento (parágrafo único, VIII — <b>Lei 15.358/2026</b>).</p><p><b>No caso:</b> feminicídio e vicaricídio são hediondos — cabe temporária de <b>30 dias</b>, prorrogável por mais <b>30</b>, demonstrada a imprescindibilidade.</p><p><b>Abuso de autoridade</b> (Lei 13.869/2019): incorre na pena de <b>6 meses a 2 anos</b> de detenção, e multa, quem <b>deixa de comunicar, imediatamente, a execução de prisão temporária</b> ao juiz que a decretou (art. 12, parágrafo único, I) e quem <b>prolonga a execução de prisão temporária</b>, deixando de promover a soltura quando esgotado o prazo (inciso IV). A própria Lei 7.960 (art. 4º) já criminalizava o prolongamento na antiga Lei 4.898/1965, <b>revogada</b> pela Lei 13.869 (art. 44).</p><p>🧠 <b>Macete:</b> <b>\"Virou hediondo, a temporária vira 30\"</b>. Linha do tempo: <b>2024</b> feminicídio e crimes contra criança; <b>2025</b> lesões contra agentes e escolas; <b>2026</b> vicaricídio, ECA e domínio social. E no abuso: <b>\"Comunica já, solta no dia\"</b> — <b>6 meses a 2 anos</b> para quem falha.</p>",
      "fundamentos": "Lei 8.072/1990, arts. 1º, I-A, I-B, I-C, X, XI, XII e parágrafo único, VII e VIII, e 2º, § 4º; CP, arts. 121-A e 121-B; Lei 13.869/2019, arts. 12, parágrafo único, I e IV, e 44; Lei 7.960/1989, art. 4º",
      "audio": "audio_falada/ct6.mp3"
+    }
+   ]
+  },
+  {
+   "id": "ab",
+   "nome": "Atualidades da Bahia (voz do Prof. Pietro)",
+   "icone": "🗞️",
+   "grupo": "Conhecimentos locais da Bahia",
+   "voz": "pietro",
+   "itens": [
+    {
+     "id": "ab1",
+     "titulo": "Segurança pública na Bahia: Anuário de 2026, mortes violentas e letalidade policial",
+     "pergunta": "Numa prova de atualidades, aparece a afirmação: “Segundo o Anuário Brasileiro de Segurança Pública divulgado em 2026, a Bahia tem a maior taxa de mortes violentas intencionais do país e reduziu a letalidade policial”. Avalie a afirmação com os dados mais recentes e explique o que o Anuário revelou sobre a Bahia quanto às mortes violentas, às mortes por intervenção policial e aos municípios mais violentos.",
+     "resposta": "<p>A afirmação está <b>errada nos dois pontos</b>. O <b>20º Anuário Brasileiro de Segurança Pública</b>, do Fórum Brasileiro de Segurança Pública, divulgado em <b>23/07/2026</b> com dados de <b>2025</b>, manteve a Bahia com o <b>maior número absoluto</b> de mortes violentas intencionais (MVI) do país: <b>5.473 vítimas</b>, cerca de <b>13,4%</b> das <b>40.775</b> MVI do Brasil.</p><p>Em <b>taxa</b>, porém, a Bahia ficou em <b>2º lugar</b>, com <b>36,8 por 100 mil habitantes</b>, atrás do <b>Amapá (42,5)</b>; a média nacional foi de <b>19,1</b>. Houve <b>queda de 9,6%</b> em relação a 2024 (de <b>6.047</b> para <b>5.473</b> vítimas; a taxa caiu de 40,7 para 36,8).</p><p>Na <b>letalidade policial</b>, não houve redução: foram <b>1.570 mortes decorrentes de intervenção policial</b> em 2025, contra <b>1.556</b> em 2024. É o <b>maior número absoluto</b> do país e a <b>2ª maior taxa</b> (<b>10,6 por 100 mil</b>), de novo atrás do Amapá. Essas mortes responderam por <b>28,7%</b> das MVI baianas (eram <b>25,7%</b> em 2024).</p><p>Entre os <b>dez municípios</b> com maior taxa de MVI do país, <b>cinco são baianos</b>: <b>Eunápolis</b> (2º), <b>Porto Seguro</b>, <b>Simões Filho</b>, <b>Jequié</b> e <b>Juazeiro</b>. Como política pública, o governo estadual aponta o programa <b>Bahia pela Paz</b>, instituído no <b>PPA 2024-2027</b> e voltado à prevenção da violência letal entre jovens em alta vulnerabilidade, com <b>12 Coletivos</b> em funcionamento em abril de 2026.</p><p>🧠 <b>Macete:</b> “<b>Bahia lidera no número, Amapá lidera na taxa</b>”. E a escada dos cincos: <b>cinco</b> mil e quatrocentas mortes, <b>cinco</b> cidades no top 10 e <b>mil quinhentas e setenta</b> mortes pela polícia (quase <b>três em cada dez</b> MVI). Anuário <b>de 2026</b> fala de <b>2025</b>.</p>",
+     "fundamentos": "Fórum Brasileiro de Segurança Pública, 20º Anuário Brasileiro de Segurança Pública (divulgado em 23/07/2026, dados de 2025), conforme Jornal Grande Bahia e Correio (julho de 2026); Governo da Bahia, Programa Bahia pela Paz (notícia oficial de 27/04/2026).",
+     "audio": "audio_falada/ab1.mp3"
+    },
+    {
+     "id": "ab2",
+     "titulo": "Bahia e transição energética: líder na eólica, segunda no sol (dados de 2025 e 2026)",
+     "pergunta": "Uma reportagem sobre o interior baiano afirma que “a Bahia lidera o Brasil tanto na energia eólica quanto na energia solar centralizada”. Avalie a afirmação com os dados oficiais de 2025 e 2026, indicando a participação baiana na geração eólica, o tamanho do parque instalado, a situação da energia solar e um reflexo econômico nos municípios.",
+     "resposta": "<p>A afirmação está <b>meio certa</b>. Segundo o <b>Informe Executivo de Energia Eólica</b> da Secretaria de Desenvolvimento Econômico da Bahia (<b>SDE</b>, outubro de 2026, com dados da ANEEL e da CCEE), a Bahia é a <b>líder nacional na geração eólica</b>. Sua fatia na geração eólica brasileira passou de cerca de <b>30% em 2023</b> para cerca de <b>37% em 2025</b> e superou <b>38%</b> no primeiro semestre de <b>2026</b> (acima de <b>41%</b> em maio).</p><p>Em outubro de 2026 eram <b>381 usinas eólicas em operação</b>, com <b>11,8 GW</b> de potência fiscalizada, em <b>37 municípios</b>, quase todos no semiárido (Caetité, Guanambi, Sento Sé, Morro do Chapéu, entre outros). O estado bateu o <b>recorde de 4.226 GWh</b> gerados em <b>agosto de 2026</b>. Bahia e Rio Grande do Norte, juntos, respondem por <b>64%</b> da energia eólica do país, e o Nordeste por cerca de <b>96%</b>.</p><p>Na <b>energia solar centralizada</b>, o <b>Informe Executivo de Energia Solar</b> da SDE (setembro de 2026) registra <b>161 usinas</b> em operação, com <b>3,06 GW</b>, e recorde de <b>444 GWh</b> em <b>fevereiro de 2026</b>. A Bahia tem o <b>melhor resultado do Nordeste</b>, cerca de <b>13%</b> da geração nacional da modalidade, mas <b>não lidera o país</b>: no gráfico de doze meses da própria SDE, <b>Minas Gerais</b> aparece à frente. Na <b>geração distribuída</b> (painéis em casas e comércios), todos os <b>417 municípios</b> têm unidades, somando cerca de <b>2,97 GW</b>.</p><p>Reflexo nos municípios: durante as obras sobe a arrecadação de <b>ISS</b>, que cai depois da conclusão; já a arrecadação total (ICMS, IPVA, ITD e taxas) tende a se manter ou crescer com as usinas em operação (SDE, 2026).</p><p>🧠 <b>Macete:</b> “<b>Vento é da Bahia, sol é de Minas</b>”. E o duplo <b>37</b>: <b>37%</b> da geração eólica do Brasil em 2025 e <b>37 municípios</b> com usinas eólicas. Completa com <b>11,8 GW</b> e <b>381 usinas</b>.</p>",
+     "fundamentos": "Governo da Bahia, SDE/COINDE, Informe Executivo de Energia Eólica (outubro de 2026; dados ANEEL e CCEE); Governo da Bahia, SDE/COINDE, Informe Executivo de Energia Solar (setembro de 2026; dados ANEEL e CCEE).",
+     "audio": "audio_falada/ab2.mp3"
+    },
+    {
+     "id": "ab3",
+     "titulo": "Ponte Salvador–Itaparica: 12,4 km, PPP de R$ 11,6 bilhões, obra iniciada em julho de 2026",
+     "pergunta": "No planejamento de policiamento para o Recôncavo e o Baixo Sul, um Delegado precisa explicar à equipe em que pé está a Ponte Salvador–Itaparica. Informe a extensão da obra, o modelo de contratação e quem a executa, o valor estimado e a participação federal, o marco de início das obras e a previsão de entrega.",
+     "resposta": "<p>A <b>Ponte Salvador–Itaparica</b> terá cerca de <b>12,4 km</b> de extensão sobre a <b>Baía de Todos-os-Santos</b>, ligando Salvador à Ilha de Itaparica. O sistema inclui ainda acessos viários em Salvador, nova via expressa na ilha, túneis, viadutos e intervenções na <b>BA-001</b> (Governo da Bahia e Jornal Grande Bahia, 2026).</p><p>O modelo é de <b>parceria público-privada (PPP)</b> entre o Governo da Bahia e uma <b>concessionária formada por empresas chinesas</b> (grupos <b>CCCC</b> e <b>CCECC</b>). O contrato original é de <b>12/11/2020</b>; um <b>termo aditivo</b> de <b>04/06/2025</b> fixou o prazo até <b>2060</b>, com <b>6 anos de implantação</b> e <b>29 anos de operação</b>.</p><p>O <b>investimento total estimado</b> é de <b>R$ 11,6 bilhões</b>, e a obra integra o <b>Novo PAC</b>. Em <b>outubro de 2026</b>, o Governo Federal <b>formalizou R$ 3 bilhões</b> para custear parte dos aportes públicos da PPP. Segundo o Jornal Grande Bahia (julho de 2026), o restante se divide em cerca de <b>R$ 3,1 bilhões</b> do Estado e cerca de <b>R$ 5,5 bilhões</b> da concessionária.</p><p>O <b>início oficial das obras</b> foi em <b>1º/07/2026</b>, com a <b>cravação da primeira estaca</b> em <b>Vera Cruz</b>, na véspera do 2 de Julho. A entrega do sistema está prevista para <b>junho de 2031</b>. Pegadinha: a ponte <b>não é obra só estadual</b> nem <b>só federal</b>: é PPP com aporte dos dois governos.</p><p>🧠 <b>Macete:</b> “<b>Doze e quatro, onze e seis, três da União</b>”: <b>12,4 km</b>, <b>R$ 11,6 bi</b>, <b>R$ 3 bi</b> federais. E as datas em escada: contrato em <b>2020</b>, aditivo em <b>2025</b>, primeira estaca em <b>2026</b>, entrega em <b>2031</b>.</p>",
+     "fundamentos": "Governo da Bahia, portal da Ponte Salvador–Itaparica e Secretaria de Comunicação (notícia de 13/10/2026: R$ 3 bilhões federais, Novo PAC, R$ 11,6 bilhões, 12,4 km, primeira estaca em 1º de julho em Vera Cruz); Jornal Grande Bahia (01/07/2026: início das obras, concessionária, aditivo de 04/06/2025, prazo até 2060, entrega em junho de 2031).",
+     "audio": "audio_falada/ab3.mp3"
+    },
+    {
+     "id": "ab4",
+     "titulo": "2 de Julho e identidade negra da Bahia: Lei 15.454/2026, PL 3.220/2025 e o Censo 2022",
+     "pergunta": "Um candidato afirma: “Desde 2026, o 2 de Julho é feriado nacional, e nesse dia a capital do Brasil passa de fato a ser Salvador”. Corrija a frase com base na legislação e nos projetos de 2025 e 2026 e relacione a data à identidade negra da Bahia segundo o Censo 2022 do IBGE.",
+     "resposta": "<p>A frase está <b>errada</b>. O <b>2 de Julho</b> celebra a <b>Independência do Brasil na Bahia</b> (1823), quando as tropas portuguesas deixaram Salvador. É <b>feriado estadual</b> na Bahia, <b>não feriado nacional</b>.</p><p>A <b>Lei federal 15.454, de 1º/07/2026</b> (DOU de 02/07/2026), determina a <b>transferência simbólica</b> da sede do governo federal, com atos dos Poderes <b>Executivo, Legislativo e Judiciário</b>, para <b>Salvador</b> no <b>dia 2 de julho de cada ano</b>. É <b>simbólica</b>: o próprio texto ressalva as <b>atividades essenciais e ininterruptas em Brasília</b> e limita a mudança aos atos oficiais e protocolares (art. 1º e parágrafo único).</p><p>Outra proposta é o <b>PL 3.220/2025</b>, do Poder Executivo, que institui o <b>Dia Nacional da Consolidação da Independência do Brasil</b> em 2 de julho. Foi <b>aprovado pela Câmara</b> em <b>04/11/2026</b> e seguiu para o <b>Senado</b>; o texto <b>não cria feriado nacional</b>.</p><p>A data se liga ao debate sobre <b>identidade negra</b> e <b>igualdade racial</b> na Bahia. Segundo o <b>Censo 2022 do IBGE</b> (divulgado em dezembro de 2023), a Bahia tem o <b>maior percentual de pessoas pretas</b> do país, <b>22,4%</b>, e <b>79,7%</b> da população se declara <b>preta ou parda</b>. <b>Salvador</b> tem a <b>maior proporção de pretos entre as capitais</b> (<b>34,1%</b>). Pegadinha: o título de “cidade mais negra fora da África” <b>não é confirmado pelo IBGE</b>; no percentual de pretos e pardos, Salvador não lidera o ranking de municípios.</p><p>🧠 <b>Macete:</b> “<b>Capital simbólica, feriado só baiano</b>”. Lei <b>15.454</b> é de <b>2026</b> (capital simbólica); o <b>PL 3.220</b> é de <b>2025</b> (dia nacional, ainda no Senado). E a dupla do Censo: <b>22,4</b> de pretos na Bahia, <b>34,1</b> em Salvador.</p>",
+     "fundamentos": "Lei federal 15.454, de 1º/07/2026 (Planalto; DOU de 02/07/2026); PL 3.220/2025 (Agência Brasil, julho de 2025; Bahia Notícias, 04/11/2026); Câmara dos Deputados, Dois de Julho: 200 anos da Independência do Brasil na Bahia (2023); IBGE, Censo Demográfico 2022, cor ou raça (Governo da Bahia, 22/12/2023; A Tarde e Correio, dezembro de 2023; Bahia Notícias e Alma Preta sobre Salvador).",
+     "audio": "audio_falada/ab4.mp3"
+    }
+   ]
+  },
+  {
+   "id": "lb",
+   "nome": "Leis da Bahia (voz do Prof. Pietro)",
+   "icone": "🏛️",
+   "grupo": "Conhecimentos locais da Bahia",
+   "voz": "pietro",
+   "itens": [
+    {
+     "id": "lb1",
+     "titulo": "Lei 11.370: deveres, preceitos éticos e as faltas que levam à demissão (arts. 60, 89 e 90)",
+     "pergunta": "Em uma delegacia de Feira de Santana, um policial civil sugere ao preso o nome de um advogado conhecido; o Delegado plantonista deixa de comunicar ao juiz, no prazo legal, uma prisão em flagrante; e um investigador submete o conduzido a constrangimento para obter confissão. À luz da Lei estadual 11.370/2009, classifique cada falta, indique a faixa de penalidade e aponte os deveres e preceitos éticos violados.",
+     "resposta": "<p>A Lei 11.370/2009 separa três camadas. Os <b>preceitos éticos</b> (art. 60) orientam todos os servidores da Polícia Civil: servir à sociedade, preservar a ordem repelindo a violência, <b>respeitar a dignidade da pessoa sujeita ao processo investigatório</b> (inciso V) e agir com <b>probidade, discrição e moderação</b> (inciso IX). Os <b>deveres</b> (art. 89) somam-se aos de qualquer servidor: exercer o poder de polícia na defesa de direitos, velar pela dignidade do cargo, manter <b>sigilo funcional</b>, apresentar relatório quando solicitado, <b>integrar comissão de PAD</b> quando designado, obedecer aos atos normativos e frequentar os cursos da Academia.</p><p>As <b>faltas disciplinares</b> estão nos <b>56 incisos</b> do art. 90, e a pena depende da faixa: incisos <b>I a XVII</b>, <b>advertência</b> por escrito (art. 93); <b>XVIII a XXXVII</b>, <b>suspensão</b> de até <b>90 dias</b> (art. 94); <b>XXXVIII a LVI</b>, <b>demissão</b> (art. 95, IX).</p><p>No caso: <b>indicar ou insinuar advogado</b> é o inciso <b>III</b>, faixa da advertência. <b>Deixar de comunicar ao juiz a prisão em flagrante</b> no prazo legal é o inciso <b>XXXI</b>, faixa da suspensão. <b>Submeter pessoa sob sua guarda a tortura, vexame ou constrangimento</b> é o inciso <b>XXXVIII</b>, o primeiro da faixa da demissão, e fere o preceito do art. 60, V.</p><p>Outras faltas da faixa da demissão que a AOCP cobra: atentar com abuso de autoridade contra a <b>inviolabilidade de domicílio</b> (XXXIX); extraviar, por negligência, <b>armas e algemas</b> (XLIV); <b>ceder insígnia ou identidade funcional</b> (XLVII); valer-se do cargo para proveito pessoal (XLIX); cobrar despesa sem fundamento legal (L); lançar dados errôneos em livros oficiais (LI); e praticar infração penal incompatível com a função (LIII).</p><p>🧠 <b>Macete:</b> “<b>dezessete adverte, trinta e sete suspende, cinquenta e seis demite</b>”. A demissão começa no <b>XXXVIII</b>, com o <b>preso sob guarda</b>: “mexeu com o preso, perdeu o cargo”. Ética (art. <b>60</b>) é o “<b>espírito</b>”; dever (art. <b>89</b>) é o “<b>faça</b>”; falta (art. <b>90</b>) é o “<b>não faça</b>”.</p>",
+     "fundamentos": "Lei 11.370/2009 (BA), arts. 60, 89, 90 (I a LVI), 93, 94 e 95, IX.",
+     "audio": "audio_falada/lb1.mp3"
+    },
+    {
+     "id": "lb2",
+     "titulo": "Estrutura da Polícia Civil da Bahia: direção superior, Conselho, Corregedoria e ingresso",
+     "pergunta": "Aprovada no concurso para Delegado fora do número de vagas, uma candidata exige matrícula no Curso de Formação. Durante o curso, um aluno é flagrado em conduta incompatível com a função. Paralelamente, o Conselho Superior da Polícia Civil empata na votação sobre recomendar a instauração de PAD contra um servidor. Resolva as três situações com a Lei 11.370/2009 e diga quem dirige a Polícia Civil e a Corregedoria.",
+     "resposta": "<p>A Polícia Civil da Bahia tem <b>cinco níveis</b> (art. 8º), e o primeiro é a <b>direção superior</b> (art. 9º): <b>Conselho Superior</b>, <b>Delegado-Geral</b> e seu Gabinete, <b>Delegado-Geral Adjunto</b>, <b>Delegado-Geral Adjunto de Operações</b> e <b>Corregedoria</b>. O Delegado-Geral é <b>nomeado pelo Governador</b> entre Delegados da <b>classe Especial, da ativa</b> (art. 17); a Corregedoria também é dirigida por Delegado da ativa, <b>classe Especial</b> (art. 23, parágrafo único).</p><p>O <b>Conselho Superior</b> é colegiado <b>presidido pelo Delegado-Geral</b>, com os adjuntos, o <b>Corregedor-Chefe</b>, o Diretor da Academia, os diretores de departamentos e <b>2 representantes da ativa</b> das carreiras de Delegado, Escrivão e Investigador (art. 15). Delibera sobre o planejamento estratégico e a proposta orçamentária e <b>recomenda ao Corregedor-Chefe</b> a instauração de PAD (art. 16, IV). Decide por <b>maioria</b>; no <b>empate</b>, o Presidente tem <b>voto de qualidade</b> (art. 16, parágrafo único).</p><p>A <b>Corregedoria</b> (art. 23) instaura PAD e inquérito contra policial civil, faz correições <b>ordinárias e extraordinárias</b>, acompanha o <b>estágio probatório</b>, cumpre <b>mandado de prisão contra policial civil</b> e pode propor o <b>afastamento preventivo</b>, fundamentado pelo Corregedor-Chefe, por no máximo <b>30 dias</b>, diante de transgressão grave.</p><p>No ingresso exige-se, entre outros, idade mínima de <b>18 anos</b>, não ter sofrido <b>demissão</b> em nenhuma esfera e aprovação no <b>Curso de Formação</b> (art. 61). Aprovação além das vagas <b>não garante matrícula</b> no curso (art. 61, § 1º). O aluno recebe ajuda de custo de <b>50%</b> do vencimento básico da classe inicial, nunca abaixo do <b>salário mínimo</b>; a Academia <b>desliga</b>, por ato fundamentado, quem tiver conduta incompatível; e o reprovado também é desligado (art. 63-A, §§ 2º a 4º).</p><p>🧠 <b>Macete:</b> “<b>Especial no topo</b>”: Delegado-Geral e Corregedor vêm da <b>classe Especial, da ativa</b>. “<b>Quem preside desempata</b>”; “<b>o Conselho recomenda, a Corregedoria instaura</b>”, que ainda “<b>afasta por 30 e prende o colega</b>”. Curso: “<b>meio vencimento, nunca menos que o mínimo</b>”.</p>",
+     "fundamentos": "Lei 11.370/2009 (BA), arts. 8º, 9º, 15, 16, 17, 23, 61 e 63-A.",
+     "audio": "audio_falada/lb2.mp3"
+    },
+    {
+     "id": "lb3",
+     "titulo": "Estatuto do servidor baiano (Lei 6.677): deveres, proibições, penalidades e quem as aplica",
+     "pergunta": "Na Secretaria da Fazenda, um servidor recebe presente de um contribuinte em razão de suas atribuições; outro mantém a irmã sob sua chefia imediata; um terceiro se recusa, sem justificativa, a fazer inspeção médica determinada. Com base na Lei estadual 6.677/1994, qual penalidade cabe em cada caso, quem a aplica e quais os efeitos de uma eventual demissão?",
+     "resposta": "<p>A Lei 6.677/1994 lista <b>12 deveres</b> (art. 175), entre eles cumprir ordens superiores, <b>exceto as manifestamente ilegais</b>, e <b>representar contra ilegalidade ou abuso de poder</b>, pela via hierárquica, com apreciação pela autoridade <b>superior</b> àquela contra quem se representa; e <b>19 proibições</b> (art. 176). As penalidades são <b>advertência, suspensão, demissão e cassação</b> de aposentadoria ou disponibilidade (art. 187).</p><p>A <b>advertência</b>, por escrito, cabe na violação de proibição ou dever que não justifique pena mais grave (art. 189). A <b>suspensão</b>, de até <b>90 dias</b>, cabe na reincidência e nas proibições que não levem à demissão; a recusa injustificada a <b>inspeção médica</b> gera suspensão de até <b>15 dias</b>, que cessa quando cumprida a ordem (art. 190). A <b>demissão</b> alcança, entre outros, crime contra a administração, abandono, inassiduidade, improbidade, <b>incontinência pública</b>, <b>insubordinação grave</b>, <b>ofensa física em serviço</b> (salvo legítima defesa), revelação de segredo e as proibições dos incisos <b>X a XVII</b> do art. 176 (art. 192).</p><p>No caso: <b>receber presente</b> em razão das atribuições é o art. 176, <b>XIII</b>, dentro da faixa X a XVII: <b>demissão</b>. <b>Manter parente até o segundo grau sob chefia imediata</b> é o inciso <b>IX</b>, fora da faixa: advertência ou suspensão. A recusa à inspeção: suspensão de até <b>15 dias</b>.</p><p>Competência (art. 202): <b>Governador</b> na <b>demissão e cassação</b>; autoridade <b>imediatamente inferior</b> na suspensão <b>acima de 30 dias</b>; <b>chefe da repartição</b> na advertência e suspensão <b>até 30 dias</b>. Demissão por improbidade, aplicação irregular de dinheiro público ou lesão ao erário gera <b>indisponibilidade de bens e ressarcimento</b> (art. 196), e toda demissão impede nova investidura estadual por <b>8 anos</b> (art. 197).</p><p>🧠 <b>Macete:</b> “<b>do dez ao dezessete, o servidor se derrete</b>”: proibições X a XVII dão demissão. Registros cancelados: “<b>2 e 4</b>” na 6.677 (art. 191) contra “<b>2 e 5</b>” na 11.370 (art. 94, § 1º). E a quarentena: “<b>demitiu, oito anos fora</b>”.</p>",
+     "fundamentos": "Lei 6.677/1994 (BA), arts. 175, 176, 187, 189 a 192, 196, 197 e 202; Lei 11.370/2009, art. 94, § 1º.",
+     "audio": "audio_falada/lb3.mp3"
+    },
+    {
+     "id": "lb4",
+     "titulo": "Lei 6.677: férias, licenças, ausências permitidas e acumulação de cargos",
+     "pergunta": "Um servidor estadual baiano teve 16 faltas no período aquisitivo e quer parcelar as férias em quatro etapas. Uma colega pede licença para cuidar da mãe doente por oito meses; outro, removido há um ano, requer licença para tratar de interesse particular. Por fim, um analista quer acumular o cargo com o de professor. Responda com a Lei 6.677/1994 e a Constituição Federal.",
+     "resposta": "<p><b>Férias</b> (art. 93): obrigatórias, acumuláveis por necessidade do serviço até <b>2 períodos</b>. A duração depende das faltas no período aquisitivo: <b>30 dias</b> com até <b>5</b> faltas; <b>24</b> com 6 a 14; <b>18</b> com 15 a 23; <b>12</b> com 24 a 32. Com <b>16 faltas</b>, são <b>18 dias</b>. O parcelamento vai até <b>3 etapas</b>, a pedido do servidor e no interesse da administração: quatro, não. O adicional de <b>1/3</b> é pago sem pedido (art. 94), no <b>mês anterior</b> às férias (art. 96).</p><p><b>Licença por doença em pessoa da família</b> (arts. 100 e 101): remuneração <b>integral até 3 meses</b>, <b>2/3</b> de 3 a 6 meses e <b>1/3</b> de 6 a 12 meses. Em oito meses, a partir do sétimo mês recebe um terço.</p><p><b>Licença para interesse particular</b> (art. 111): <b>sem remuneração</b>, por até <b>3 anos</b>, prorrogável <b>uma vez</b>; o servidor aguarda <b>em serviço</b> a concessão; nova licença só <b>2 anos</b> após a anterior; e não se concede a quem foi nomeado, <b>removido</b> ou relotado há menos de <b>2 anos</b>, logo o pedido é negado. Ausências sem prejuízo (art. 113): <b>1 dia</b> para doação de sangue, <b>2</b> para alistamento eleitoral, <b>8</b> por casamento ou luto e até <b>15</b> de trânsito.</p><p><b>Acumulação</b> (art. 177): vedada, remunerada ou não, salvo compatibilidade de horários para dois cargos de professor, professor com técnico ou científico e dois de médico. A Constituição (art. 37, XVI) hoje é mais ampla: <b>professor com outro de qualquer natureza</b> (<b>NOVIDADE</b>: EC 138/2025) e dois cargos de <b>profissionais de saúde</b> (EC 34/2001). Na acumulação ilegal, com <b>boa-fé</b> o servidor opta; com <b>má-fé</b>, perde também o cargo mais antigo e restitui o recebido (art. 193).</p><p>🧠 <b>Macete:</b> a “<b>escada das férias</b>” desce de <b>6 em 6</b> (30, 24, 18, 12). Família: “<b>3 meses inteiro, depois dois terços, depois um terço</b>”. Interesse particular: “<b>3 anos, 1 prorrogação, 2 anos de casa</b>”.</p>",
+     "fundamentos": "Lei 6.677/1994 (BA), arts. 93, 94, 96, 100, 101, 111, 113, 177 e 193; CF, art. 37, XVI (EC 34/2001 e EC 138/2025).",
+     "audio": "audio_falada/lb4.mp3"
+    },
+    {
+     "id": "lb5",
+     "titulo": "Processo administrativo baiano (Lei 12.209): princípios, invalidação, convalidação, recurso",
+     "pergunta": "Um servidor teve gratificação concedida por ato ilegal há seis anos, sem má-fé, e a administração quer agora anulá-la. Em outro processo, um particular impugnou a legalidade de um ato com vício sanável, e a autoridade decide convalidá-lo. Um terceiro interessado recorre de uma decisão e pede efeito suspensivo. À luz da Lei estadual 12.209/2011, analise as três situações e diga se o julgamento do recurso pode piorar a situação do recorrente.",
+     "resposta": "<p>A Lei 12.209/2011 amplia o rol de <b>princípios</b> (art. 3º): além dos clássicos, <b>celeridade</b>, razoabilidade, proporcionalidade, <b>motivação</b>, devido processo legal e ampla defesa, segurança jurídica, <b>oficialidade</b>, <b>verdade material</b>, <b>gratuidade</b> e, quando cabível, <b>instrumentalidade das formas</b>. Só a lei impõe dever ou prevê sanção (§ 1º), e é vedada a aplicação <b>retroativa de nova interpretação</b> (§ 7º). Entre os <b>direitos do administrado</b> (art. 4º): decisão final <b>motivada</b>, vista e cópia dos autos e assistência <b>facultativa</b> por advogado.</p><p>A Administração tem o <b>dever de invalidar</b> atos ilegais e <b>pode revogar</b> por conveniência e oportunidade, respeitados os direitos adquiridos (art. 39), indicando expressamente os motivos da revogação (art. 40). Ato ilegal <b>favorável</b> ao administrado deve ser invalidado em <b>5 anos</b> da data em que praticado (§ 1º), salvo <b>má-fé</b>, quando cabe a qualquer tempo (§ 2º). Seis anos depois, sem má-fé, a gratificação não pode mais ser anulada.</p><p>A <b>convalidação</b> é <b>dever</b> (“deverão ser convalidados”) para defeitos sanáveis sem lesão ao interesse público, à moralidade ou a terceiros, mas é <b>vedada</b> quando a legalidade do ato já foi <b>impugnada perante a Administração</b> (art. 41 e parágrafo único). A convalidação do segundo caso é inválida.</p><p>O <b>recurso hierárquico</b> devolve a matéria (art. 54), independe de <b>caução</b> (art. 57) e, em regra, <b>não tem efeito suspensivo</b>; havendo justo receio de prejuízo de difícil reparação, a autoridade que conhecerá do recurso pode atribuí-lo, e o pedido é apreciado em <b>5 dias</b>, sem recurso (art. 59). Quem é <b>indiretamente afetado</b> pode recorrer (art. 58, II). A decisão pode ser <b>confirmada, anulada ou revogada</b>; para <b>agravar</b> a situação do recorrente, exige-se intimação prévia para manifestação em <b>10 dias</b>, salvo se o vício já constava das razões do recurso (art. 62).</p><p>🧠 <b>Macete:</b> “<b>ilegal anula, inconveniente revoga, sanável convalida — impugnou, não convalida</b>”. O recurso “<b>devolve, não suspende, não cobra caução</b>”; e, para piorar, “<b>avisa antes</b>”.</p>",
+     "fundamentos": "Lei 12.209/2011 (BA), arts. 3º, 4º, 39, 40, 41, 54, 57, 58, 59 e 62.",
+     "audio": "audio_falada/lb5.mp3"
+    },
+    {
+     "id": "lb6",
+     "titulo": "Licitações na Bahia (Lei 14.634/2023): o que é estadual e o que vem da Lei 14.133/2021",
+     "pergunta": "Em 2026, a Secretaria da Segurança Pública da Bahia vai licitar viaturas e, depois, apurar a conduta de uma empresa que fraudou a entrega. A assessoria pergunta: aplica-se a Lei 14.133/2021 ou a lei baiana? Quem conduz a licitação e a apuração, quem aplica a declaração de inidoneidade e em quanto tempo prescreve a pretensão punitiva? Responda com a Lei estadual 14.634/2023.",
+     "resposta": "<p>A Lei 14.634/2023 <b>não substitui</b> a Lei 14.133/2021: manda aplicá-la aos órgãos e entidades estaduais (art. 2º), salvo os dispositivos voltados <b>só à União ou aos Municípios</b> (§ 1º), e reserva à lei estadual as matérias <b>não gerais</b> ligadas à autonomia do Estado e as de competência <b>suplementar</b> (§§ 2º e 3º). O art. 3º lista organização administrativa e agentes, sistemas de TI, <b>limites de valor</b> (sem exceder os da União), alienação e uso de bens, convênios, <b>sanções a licitantes</b> e <b>faltas disciplinares de agentes</b>. Não alcança as <b>estatais</b>, regidas pela Lei 13.303/2016 (art. 1º, § 1º). Vigora desde <b>1º/12/2023</b> e revogou a Lei 9.433/2005 em <b>30/12/2023</b> (arts. 79 e 80).</p><p>A licitação é conduzida por <b>agente de contratação</b> (no <b>pregão</b>, o <b>pregoeiro</b>), que responde individualmente, salvo se induzido a erro pela equipe (art. 6º). A <b>comissão de contratação</b>, de no mínimo <b>3</b> agentes, conduz o <b>diálogo competitivo</b>, e seus membros respondem <b>solidariamente</b>, salvo divergência fundamentada registrada em ata (art. 7º).</p><p>Na apuração, <b>advertência ou multa</b> seguem o <b>processo sancionatório simplificado</b>, com um ou mais agentes processantes (art. 17); <b>impedimento</b> e <b>inidoneidade</b>, o <b>processo de responsabilização</b>, com comissão de <b>2 ou mais servidores estáveis</b> (art. 18). A <b>inidoneidade</b> é aplicada pelos <b>titulares de Poder</b> ou de órgão com autonomia constitucional, admitida delegação (art. 53, II). A prescrição é de <b>5 anos</b> da ciência da infração, <b>interrompida</b> pela instauração e <b>suspensa</b> por acordo de leniência, decisão judicial ou Termo de Transação Administrativa (art. 56).</p><p>A lei ainda prevê <b>27 faltas disciplinares</b> do agente público (art. 61), como dispensar licitação fora das hipóteses legais, direcionar o edital e causar sobrepreço ou superfaturamento.</p><p>🧠 <b>Macete:</b> “<b>federal é a regra, baiana é o detalhe</b>”. Comissões: “<b>3 para contratar, 2 estáveis para punir</b>”. Sanção leve, rito leve; sanção pesada, comissão. Prescrição: “<b>5 anos; a instauração zera, a leniência pausa</b>”.</p>",
+     "fundamentos": "Lei 14.634/2023 (BA), arts. 1º, 2º, 3º, 6º, 7º, 17, 18, 53, 56, 61, 79 e 80; Lei 14.133/2021.",
+     "audio": "audio_falada/lb6.mp3"
+    },
+    {
+     "id": "lb7",
+     "titulo": "Constituição da Bahia, capítulo “Do Negro” (arts. 286 a 290): o que cada artigo garante",
+     "pergunta": "Um candidato a Delegado afirma que a Constituição da Bahia: (a) apenas repete a Constituição Federal sobre racismo; (b) permite que empresa sediada em país com política oficial de discriminação racial participe de licitação estadual por meio de subsidiária; (c) exige que toda publicidade estadual tenha metade de pessoas negras. Corrija as afirmações e diga como o capítulo alcança a formação policial.",
+     "resposta": "<p>O capítulo da Constituição baiana dedicado ao <b>negro</b> ocupa os <b>arts. 286 a 290</b>. O <b>art. 286</b> reconhece que a sociedade baiana é cultural e historicamente marcada pela presença da <b>comunidade afro-brasileira</b> e reafirma que a prática do <b>racismo</b> é crime <b>inafiançável e imprescritível</b>, sujeito a <b>reclusão</b>, nos termos da Constituição Federal. Não é mera repetição: o reconhecimento identitário é próprio da Bahia.</p><p>O <b>art. 287</b> veda ao Estado, quanto a países com <b>política oficial de discriminação racial</b>: (I) admitir sua participação, <b>ainda que indireta</b>, por empresas neles sediadas, em <b>qualquer licitação</b> da administração direta ou indireta; e (II) manter <b>intercâmbio cultural ou desportivo</b> por delegações oficiais. A afirmação (b) está errada.</p><p>O <b>art. 288</b> manda que a rede estadual de ensino e os <b>cursos de formação e aperfeiçoamento do servidor público civil e militar</b> incluam disciplina que valorize a <b>participação do negro na formação histórica</b> da sociedade brasileira, o que alcança o curso de formação da Academia da Polícia Civil. O <b>art. 289</b> assegura, na publicidade estadual com <b>mais de duas pessoas</b>, a inclusão de <b>uma</b> pessoa negra, e não a metade. O <b>art. 290</b> fixa o <b>20 de novembro</b> como <b>Dia da Consciência Negra</b> no calendário oficial.</p><p>Fora do capítulo, o <b>art. 275</b> impõe ao Estado preservar a integridade, a respeitabilidade e a permanência dos valores da <b>religião afro-brasileira</b>, protegendo bens a ela vinculados e proibindo a exploração turística prejudicial a seus símbolos. A Lei 13.182/2014 retoma esse dever (art. 35).</p><p>🧠 <b>Macete:</b> “<b>286 a 290, cinco artigos, cinco ideias</b>”: <b>R</b>acismo, <b>P</b>aíses racistas, <b>E</b>nsino e formação, <b>P</b>ublicidade, <b>N</b>ovembro, ou “<b>Racismo Proíbe Ensinar Preconceito Nunca</b>”. Publicidade: “<b>passou de dois, entra um</b>”.</p>",
+     "fundamentos": "Constituição do Estado da Bahia, arts. 275 e 286 a 290; Lei 13.182/2014 (BA), art. 35.",
+     "audio": "audio_falada/lb7.mp3"
+    },
+    {
+     "id": "lb8",
+     "titulo": "Constituição da Bahia: segurança pública, Polícia Civil e o cargo de Delegado",
+     "pergunta": "Um deputado estadual apresenta projeto que aumenta o efetivo da Polícia Civil, e uma emenda propõe que a polícia técnica seja dirigida por Delegado. Ao mesmo tempo, discute-se se a Polícia Penal deve ficar na Secretaria da Segurança Pública. Com base na Constituição da Bahia, analise a iniciativa, a direção da polícia técnica e a vinculação da Polícia Penal, e diga quais são as funções da Polícia Civil e como se ingressa no cargo de Delegado.",
+     "resposta": "<p>A segurança pública é <b>dever do Estado, direito e responsabilidade de todos</b> (art. 146). Seus órgãos ficam concentrados em <b>órgão único</b>, em nível de <b>Secretaria de Estado</b>, <b>exceto a Polícia Penal</b>, vinculada ao órgão administrador do <b>sistema penal</b> (art. 146, § 1º, e art. 148-B). Há <b>reciclagem periódica</b> (§ 3º) e fiscalização pelo <b>Conselho de Segurança Pública</b> (§ 4º). A <b>polícia técnica</b> é dirigida por <b>perito</b> de carreira, com concurso de provas e títulos (§ 6º): a emenda que a entrega a Delegado é inconstitucional.</p><p>À <b>Polícia Civil</b>, <b>dirigida por Delegado de carreira</b>, incumbem, ressalvada a competência da União, a <b>polícia judiciária</b> e a <b>apuração de infrações penais, exceto as militares</b> (art. 147). O cargo de Delegado é <b>privativo de bacharel em Direito</b>, de carreira, com concurso de <b>provas e títulos</b> e <b>participação do Ministério Público e da OAB</b> (art. 147, parágrafo único).</p><p>É <b>privativa do Governador</b> a iniciativa de projetos que fixem ou modifiquem os <b>efetivos</b> da PM, dos Bombeiros, da <b>Polícia Civil</b> e da Polícia Penal (art. 77, I): o projeto do deputado tem vício de iniciativa. A Assembleia, com sanção do Governador, legisla sobre organização, garantias, direitos e deveres das Polícias Civil e Penal (art. 70, XXII), matéria <b>concorrente</b> com a União (art. 12, XVI). O <b>Ministério Público</b> exerce o <b>controle externo</b> da atividade policial (art. 138, VIII).</p><p>O Estado deve manter <b>Delegacias de Defesa da Mulher</b> nos Municípios com <b>mais de 50 mil habitantes</b>, com o cargo exercido <b>preferencialmente por Delegada</b> (art. 281).</p><p>🧠 <b>Macete:</b> “<b>cada polícia com seu chefe</b>”: Civil, <b>Delegado</b>; técnica, <b>perito</b>; Penal, <b>policial penal</b>. Concurso de Delegado: “<b>provas e títulos, com MP e OAB</b>”. Efetivo é “<b>caneta do Governador</b>”. DEAM: “<b>50 mil, Delegada de preferência</b>”.</p>",
+     "fundamentos": "Constituição do Estado da Bahia, arts. 12, XVI; 70, XXII; 77, I; 138, VIII; 146; 147; 148-B e 281.",
+     "audio": "audio_falada/lb8.mp3"
+    },
+    {
+     "id": "lb9",
+     "titulo": "Igualdade Racial na Bahia (Lei 13.182/2014): conceitos, cotas e a imagem do preso",
+     "pergunta": "Após uma prisão em flagrante em Salvador, uma emissora pede para filmar o conduzido na delegacia. No mesmo mês, um candidato pardo questiona se a reserva de vagas para negros ainda vale no concurso da Polícia Civil. Com base na Lei estadual 13.182/2014, explique quem integra a população negra, o que é racismo institucional, o regime da reserva de vagas e as regras de exposição da imagem do preso.",
+     "resposta": "<p>A Lei 13.182/2014 institui o <b>Estatuto da Igualdade Racial e de Combate à Intolerância Religiosa</b> da Bahia, para garantir à população negra igualdade de oportunidades, defesa de direitos individuais, coletivos e difusos e combate à intolerância racial e religiosa (art. 1º). <b>População negra</b> é o conjunto de pessoas que se <b>autodeclaram pretas e pardas</b>, pelo quesito do IBGE, ou adotam autodefinição análoga (art. 2º, I).</p><p><b>Racismo institucional</b> são ações ou omissões <b>sistêmicas</b>, por normas, práticas e padrões formais e não formais, públicos ou privados, que resultam em discriminação e em serviço ineficaz por raça, cor, religião ou origem (art. 2º, V). <b>Ações afirmativas</b> são programas do Estado e da iniciativa privada para corrigir desigualdades raciais (inciso III). O Estado monitora as <b>abordagens policiais</b> e as entradas em domicílio, medindo o impacto sobre comunidades negras (art. 77).</p><p>A <b>reserva de vagas</b> é de, <b>no mínimo, 30%</b> nos concursos e seleções da administração direta e indireta estadual, inclusive contratações temporárias pelo REDA, <b>prevalecendo a autodeclaração</b> (art. 49). Valia por <b>10 anos</b> (art. 50) e foi <b>prorrogada por mais 10</b> (art. 50-A). Concursos estaduais abordam relações étnico-raciais (art. 55), e o quesito <b>raça/cor</b> é obrigatório no cadastro de servidores (art. 48).</p><p>Na delegacia, é <b>vedada a exposição da imagem de pessoas custodiadas</b> em estabelecimentos prisionais e policiais, salvo por interesse público ou proteção de direitos humanos, com <b>autorização do dirigente ou da autoridade policial</b>, mediante requerimento e justificativa. A vedação alcança fatos que exponham o preso a <b>situação vexatória</b>, e as informações à imprensa cabem à autoridade que preside o procedimento ou à assessoria (art. 63).</p><p>🧠 <b>Macete:</b> cotas baianas “<b>30 por 10 mais 10</b>”: <b>30%</b> no mínimo, <b>10 anos</b> prorrogados por mais <b>10</b>. Negro é “<b>preto mais pardo, pela própria voz</b>”. E o preso: “<b>câmera só com pedido, justificativa e autorização</b>”.</p>",
+     "fundamentos": "Lei 13.182/2014 (BA), arts. 1º, 2º (I, III e V), 48, 49, 50, 50-A, 55, 63 e 77.",
+     "audio": "audio_falada/lb9.mp3"
+    },
+    {
+     "id": "lb10",
+     "titulo": "Intolerância religiosa e injúria racial: Lei 13.182, Lei 7.716 e art. 140, § 3º, do CP",
+     "pergunta": "Em Salvador, um homem ofende uma ialorixá com palavras depreciativas à sua religião; dias depois, outro grupo invade o terreiro e impede, com violência, uma cerimônia; e um terceiro, acompanhado de dois amigos, xinga um vizinho com termos ligados à sua cor. Como Delegado, enquadre cada conduta, informe as penas e a ação penal quando relevante, e diga que estruturas a Lei estadual 13.182/2014 prevê para esses casos.",
+     "resposta": "<p>A Lei 13.182/2014 define <b>intolerância religiosa</b> como distinção, exclusão, restrição ou preferência de conteúdo depreciativo baseada em religião, culto ou liturgia, que cause danos, atente contra os símbolos das <b>religiões afro-brasileiras</b> ou fomente ódio religioso (art. 2º, VII). Garante a <b>liberdade de crença</b> e a proteção dos locais de culto (art. 84) e prevê a <b>Delegacia Especializada de Combate ao Racismo e à Intolerância Religiosa</b> na Polícia Civil (art. 79), <b>procedimento unificado</b> de registro e investigação coordenado pela SSP (art. 80), a <b>Rede de Combate</b> (art. 82) e o <b>Centro de Referência</b> (art. 83).</p><p>1) A ofensa à <b>religião</b> da ialorixá é a <b>injúria do art. 140, § 3º, do CP</b>: <b>reclusão de 1 a 3 anos</b> e multa, com ação pública <b>condicionada à representação</b> (art. 145, parágrafo único). Após a Lei 14.532/2023, esse parágrafo ficou só com religião, pessoa idosa e pessoa com deficiência.</p><p>2) <b>Obstar, impedir ou empregar violência</b> contra manifestações ou práticas religiosas é crime do art. 20, <b>§ 2º-B</b>, da Lei 7.716/1989 (<b>NOVIDADE</b> da Lei 14.532/2023), com as penas do caput, <b>reclusão de 1 a 3 anos</b> e multa, sem prejuízo da pena da violência.</p><p>3) A ofensa pela <b>cor</b> é <b>injúria racial</b>, hoje no <b>art. 2º-A da Lei 7.716</b> (raça, cor, etnia ou procedência nacional): <b>reclusão de 2 a 5 anos</b> e multa, <b>aumentada de metade</b> se cometida em concurso de <b>2 ou mais pessoas</b>, como no caso. Se o autor fosse <b>funcionário público</b> no exercício, o aumento seria de <b>1/3 até a metade</b> (art. 20-B). A vítima deve estar acompanhada de <b>advogado ou defensor</b> em todos os atos processuais (art. 20-D).</p><p>🧠 <b>Macete:</b> “<b>cor vai para a lei, fé fica no Código</b>”: injúria racial, Lei 7.716, <b>2 a 5</b>; injúria religiosa, CP, <b>1 a 3</b>. Atacar o culto: “<b>2º-B, bloqueou a fé</b>”. E “<b>em grupo, mais metade</b>”.</p>",
+     "fundamentos": "Lei 13.182/2014 (BA), arts. 2º, VII, 79, 80, 82, 83 e 84; Lei 7.716/1989, arts. 2º-A, 20, § 2º-B, 20-B e 20-D (Lei 14.532/2023); CP, arts. 140, § 3º, e 145, parágrafo único.",
+     "audio": "audio_falada/lb10.mp3"
+    },
+    {
+     "id": "lb11",
+     "titulo": "Advogado na delegacia: art. 7º, XIV e XXI, §§ 10 a 12, do Estatuto da OAB, SV 14 e crimes",
+     "pergunta": "Em inquérito sigiloso com interceptação telefônica em curso, um advogado sem procuração exige ver os autos; outro, constituído, é impedido de acompanhar o interrogatório do cliente; e um terceiro advogado é preso em flagrante por fato ligado ao exercício da profissão. Como deve agir o Delegado em cada caso, e quais as consequências de violar essas prerrogativas?",
+     "resposta": "<p>O art. 7º, <b>XIV</b>, do Estatuto da OAB (Lei 8.906/1994, redação da Lei 13.245/2016) permite ao advogado examinar, em qualquer órgão de investigação, <b>mesmo sem procuração</b>, autos de flagrante e de investigações, <b>findos ou em andamento</b>. Nos autos <b>sigilosos</b>, exige-se <b>procuração</b> (§ 10), e a autoridade pode <b>delimitar o acesso</b> a <b>diligências em andamento e ainda não documentadas</b> quando houver risco à sua eficácia (§ 11). É a lógica da <b>Súmula Vinculante 14</b>: acesso amplo ao que <b>já está documentado</b>. No primeiro caso, o Delegado exige procuração e preserva a interceptação em curso.</p><p>Impedir o acesso, fornecer autos incompletos ou retirar peças já juntadas, com intuito de prejudicar a defesa, gera responsabilidade <b>criminal e funcional por abuso de autoridade</b>, sem prejuízo do pedido de acesso ao juiz (§ 12). A Lei 13.869/2019 pune a negativa de acesso aos autos (art. 32) e o impedimento da entrevista reservada do preso com o advogado (art. 20) com <b>detenção de 6 meses a 2 anos</b>.</p><p>Pelo inciso <b>XXI</b>, o advogado pode <b>assistir o cliente investigado</b>, inclusive apresentando <b>razões e quesitos</b>, sob pena de <b>nulidade absoluta</b> do interrogatório ou depoimento e dos elementos dele <b>derivados</b>. Ele também pode <b>comunicar-se reservadamente</b> com o cliente preso, mesmo sem procuração e ainda que incomunicável (inciso III).</p><p>O advogado <b>preso em flagrante</b> por motivo ligado à advocacia tem direito à <b>presença de representante da OAB</b> na lavratura do auto, <b>sob pena de nulidade</b>; nos demais casos, faz-se <b>comunicação expressa à seccional</b> (inciso IV). Violar os incisos <b>II, III, IV e V</b> é crime do art. <b>7º-B</b>: <b>detenção de 2 a 4 anos</b> e multa (redação da Lei 14.365/2022).</p><p>🧠 <b>Macete:</b> “<b>documentado, mostra; em andamento, guarda; sigiloso, procuração</b>”. Advogado barrado no interrogatório: “<b>caiu um, caem os frutos</b>”. E o 7º-B: “<b>dois a quatro para quem pisa no II, III, IV e V</b>”.</p>",
+     "fundamentos": "Lei 8.906/1994, art. 7º, III, IV, XIV, XXI e §§ 10 a 12, e art. 7º-B; Lei 13.869/2019, arts. 20 e 32; STF, Súmula Vinculante 14.",
+     "audio": "audio_falada/lb11.mp3"
     }
    ]
   }

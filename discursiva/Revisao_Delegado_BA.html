@@ -495,8 +495,9 @@ function faladaHome(){
  const nomesG=[...new Set(R.disciplinas.map(d=>d.grupo||'Revisão por disciplina'))];
  const descG={'Prazos, qualificadoras e aumentos':'⏱️ Prazos, datas, frações, qualificadoras e causas de aumento — o que a AOCP mais cobra, com <b>macetes</b> e as <b>novidades</b> de 2024 a 2026.',
   'Peças práticas':'🦴 Como descobrir a peça, o esqueleto <b>"É PRA FAZER DIREITO E PEDIR"</b>, as fórmulas de artigos de cada representação e o fecho que não zera.',
-  'Capítulos completos':'📖 Prisão preventiva, prisão temporária e crimes hediondos <b>artigo por artigo</b>, com todas as atualizações até 2026.'};
- const iconeG={'Prazos, qualificadoras e aumentos':'⏱️ ','Peças práticas':'🦴 ','Capítulos completos':'📖 '};
+  'Capítulos completos':'📖 Prisão preventiva, prisão temporária e crimes hediondos <b>artigo por artigo</b>, com todas as atualizações até 2026.',
+  'Conhecimentos locais da Bahia':'🎙️ <b>Na voz do Prof. Pietro.</b> Leis da Bahia (Polícia Civil, servidor, processo administrativo, licitações, Constituição baiana e igualdade racial) e <b>atualidades do Estado</b>.'};
+ const iconeG={'Prazos, qualificadoras e aumentos':'⏱️ ','Peças práticas':'🦴 ','Capítulos completos':'📖 ','Conhecimentos locais da Bahia':'🏛️ '};
  const grupos=nomesG.map(g=>`<div class="card"><h2>${iconeG[g]||''}${esc(g)}</h2>${descG[g]?`<p class="dica">${descG[g]}</p>`:''}
    <div class="blocos">${R.disciplinas.filter(d=>(d.grupo||'Revisão por disciplina')===g).map(cartao).join('')}</div></div>`).join('');
  $('tela').innerHTML=`<div class="topo"><button class="bt" data-home="1">← Blocos</button></div>
@@ -519,7 +520,7 @@ function faladaQ(id){
    <p class="assert">${esc(it.pergunta)}</p>
    <div class="falada-audio"><audio id="fal-audio" controls preload="metadata" src="${esc(it.audio)}"></audio>
     <div class="bt-lin">${[1,1.25,1.5,1.75].map(v=>`<button class="bt" data-fal-vel="${v}">${String(v).replace('.',',')}x</button>`).join('')}</div>
-    <p class="dica">🎧 Aula em áudio sobre esta questão. Se o áudio não tocar, confira a conexão: ele é carregado junto com a página.</p></div>
+    <p class="dica">${d.voz==='pietro'?'🎙️ <b>Na voz do Prof. Pietro.</b> ':''}🎧 Aula em áudio sobre esta questão. Se o áudio não tocar, confira a conexão: ele é carregado junto com a página.</p></div>
    <details class="falada-resp"><summary class="bt pri">📖 Ver resposta comentada</summary>
     <div class="com">${it.resposta.replace(/<p>(🧠\s*<b>Macete)/g,'<p class="macete">$1')}<p class="dica"><b>Fundamentos:</b> ${esc(it.fundamentos)}</p></div></details>
    <div class="bt-lin">${ant?`<button class="bt" data-falada-q="${esc(ant.it.id)}">← Anterior</button>`:''}${prox?`<button class="bt pri" data-falada-q="${esc(prox.it.id)}">Próxima →</button>`:''}</div></div>`;
